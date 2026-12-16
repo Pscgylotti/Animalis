@@ -1,0 +1,63 @@
+{
+  "label": "Sola / GLB",
+  "facing": [
+    0,
+    -1,
+    0
+  ],
+  "scale": 1,
+  "joints": {
+    "pelvis": "pelvis",
+    "spine": "spine",
+    "neck": "neck",
+    "head": "head",
+    "crown": [
+      "head",
+      0,
+      0,
+      0.2776
+    ],
+    "nose": [
+      "head",
+      0,
+      -0.1056,
+      0.0872
+    ],
+    "upper.L": "upper.L",
+    "lower.L": "lower.L",
+    "palm.L": "palm.L",
+    "thigh.L": "thigh.L",
+    "shin.L": "shin.L",
+    "boot.L": "boot.L",
+    "tip.L": [
+      "middle3.L",
+      0.0224,
+      0,
+      -0.0152
+    ],
+    "toe.L": [
+      "boot.L",
+      0.0044,
+      -0.1972,
+      -0.1072
+    ],
+    "upper.R": "upper.R",
+    "lower.R": "lower.R",
+    "palm.R": "palm.R",
+    "thigh.R": "thigh.R",
+    "shin.R": "shin.R",
+    "boot.R": "boot.R",
+    "tip.R": [
+      "middle3.R",
+      -0.0224,
+      0,
+      -0.0152
+    ],
+    "toe.R": [
+      "boot.R",
+      -0.0044,
+      -0.1972,
+      -0.1072
+    ]
+  }
+}

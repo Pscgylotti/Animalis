@@ -1,0 +1,15 @@
+# Preserve the original distribution bytes for MotionLab/SHA256SUMS.txt.
+MotionLab/** -text
+*.blend binary
+*.glb binary
+*.vmd binary
+*.npz binary
+*.mp4 binary
+*.jpg binary
+*.zip binary
+/*.html binary linguist-generated=true
+MotionLab/example/analysis/** linguist-generated=true
+MotionLab/example/experiments/** linguist-generated=true
+/README.md text eol=lf
+.gitattributes text eol=lf
+.gitignore text eol=lf

@@ -1,0 +1,160 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MotionLab / Blender 项目",
+  "required": [
+    "title",
+    "motion"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "description": "工程名称"
+    },
+    "motion": {
+      "type": "string",
+      "minLength": 1,
+      "description": "必填。VMD 2 角色动作，相对当前项目 JSON"
+    },
+    "camera": {
+      "type": "string",
+      "minLength": 1,
+      "description": "可选。带透视镜头的 VMD 或 camera/1 JSON"
+    },
+    "audio": {
+      "type": "string",
+      "minLength": 1,
+      "description": "可选。音频文件，相对当前项目 JSON"
+    },
+    "audio_at": {
+      "type": "integer",
+      "default": 0,
+      "description": "配乐起点所在的原始 VMD 帧号"
+    },
+    "credit": {
+      "type": "string",
+      "minLength": 1,
+      "description": "此动作的来源与署名。保留原作者许可"
+    },
+    "example_credit": {
+      "type": "boolean"
+    },
+    "in": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000,
+      "default": 0
+    },
+    "out": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000,
+      "description": "含结束帧。缺省为 VMD 最后关键帧，超过末帧时保持最终动作"
+    },
+    "rate": {
+      "type": "number",
+      "minimum": 0.15,
+      "maximum": 4,
+      "default": 1
+    },
+    "mirror": {
+      "type": "boolean",
+      "default": false
+    },
+    "show_title": {
+      "type": "boolean",
+      "default": false,
+      "description": "只用于示例 WAVEFILE 的片头，其他作品请关闭"
+    },
+    "profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "arm": {
+          "type": "number",
+          "minimum": 0.8,
+          "maximum": 1.2,
+          "default": 1
+        },
+        "leg": {
+          "type": "number",
+          "minimum": 0.75,
+          "maximum": 1.25,
+          "default": 1
+        },
+        "headset": {
+          "type": "boolean",
+          "default": true,
+          "description": "耳机与发饰"
+        },
+        "palette": {
+          "type": "object",
+          "description": "仅覆盖角色的 art.PAL 调色板。数组为基础色，或基础色和暗部色",
+          "additionalProperties": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 2,
+            "items": {
+              "type": "string",
+              "pattern": "^#?[A-Fa-f0-9]{6}$"
+            }
+          }
+        }
+      }
+    },
+    "edit": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "bounce": {
+          "type": "number",
+          "default": 1,
+          "description": "中心垂直位移倍数"
+        },
+        "follow": {
+          "type": "number",
+          "default": 1,
+          "description": "发梢、头顶和吊坠的跟随倍数"
+        },
+        "rotation_deg": {
+          "type": "object",
+          "description": "以动作骨骼名作为键，如 head，值为 XYZ 三轴旋转增量（角度）",
+          "additionalProperties": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "items": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "delivery": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "width": {
+          "type": "integer",
+          "minimum": 16,
+          "maximum": 16384,
+          "default": 1920
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 9,
+          "maximum": 16384,
+          "default": 1080
+        },
+        "samples": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4096,
+          "default": 8
+        }
+      }
+    }
+  }
+}

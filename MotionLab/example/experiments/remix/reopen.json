@@ -1,0 +1,17 @@
+{
+  "file": "Remix.blend",
+  "blender": "4.4.3",
+  "evaluated": 116,
+  "bones": 64,
+  "checked_joints": 16,
+  "joint_max_error_mm": 0.001131801805004969,
+  "joint_worst_frame": 6,
+  "minimum_shoe_mesh_z_mm": [
+    1.4479,
+    1.4479
+  ],
+  "camera_bounds_diagonal_m": 0.0,
+  "audio_bytes": 0,
+  "markers": 0,
+  "ok": true
+}

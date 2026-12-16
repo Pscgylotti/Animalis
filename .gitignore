@@ -1,0 +1,25 @@
+# Blender render output, backup files and local experiments
+*.blend[0-9]*
+*.blend@
+*.blend~
+/frames/
+/renders/
+/runs/
+/work/
+/MotionLab/build/
+/MotionLab/runs/
+/MotionLab/study/
+/MotionLab/frames/
+*.log
+
+# Local Python environment and editors
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.vscode/
+.idea/
+.env
+.env.*
+.DS_Store
+Thumbs.db

@@ -1,0 +1,74 @@
+{
+  "title": "Sola   /   Indigo",
+  "motion": "dance.vmd",
+  "camera": "camera.json",
+  "audio": "wavefile_short.mp3",
+  "audio_at": 160,
+  "in": 240,
+  "out": 351,
+  "rate": 1,
+  "profile": {
+    "arm": 1.01,
+    "leg": 1.06,
+    "headset": false,
+    "palette": {
+      "flame": [
+        "#8874ed",
+        "#4d389f"
+      ],
+      "rose": [
+        "#5c489c",
+        "#332454"
+      ],
+      "candy": [
+        "#6555d5",
+        "#3a277b"
+      ],
+      "rubine": [
+        "#493586",
+        "#28184c"
+      ],
+      "iris": [
+        "#ffb451",
+        "#cf3c31"
+      ],
+      "teal": [
+        "#ff8066",
+        "#ea4141"
+      ],
+      "cyan": [
+        "#ffe196",
+        "#ffa03a"
+      ],
+      "marine": [
+        "#ce4970",
+        "#773b66"
+      ],
+      "night": [
+        "#382750",
+        "#20183e"
+      ],
+      "ivory": [
+        "#fff4ef",
+        "#f5a4b8"
+      ]
+    }
+  },
+  "edit": {
+    "follow": 0.6,
+    "bounce": 1,
+    "rotation_deg": {
+      "head": [
+        0,
+        -4,
+        3
+      ]
+    }
+  },
+  "show_title": false,
+  "delivery": {
+    "width": 1920,
+    "height": 1080,
+    "samples": 8
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "file": "Sola-WAVEFILE.glb",
+  "blender": "4.4.3",
+  "evaluated": 2862,
+  "start_end_zero_based": [
+    0.0,
+    2861.0
+  ],
+  "checked_joints": 16,
+  "joint_checks": 45792,
+  "bones": 64,
+  "joint_max_error_mm": 0.020846315762754055,
+  "joint_median_error_mm": 0.00027365040290664073,
+  "worst_blender_source_frame": 2021,
+  "worst_bone": "palm.R",
+  "ok": true
+}

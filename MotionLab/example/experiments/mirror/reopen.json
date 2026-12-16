@@ -1,0 +1,17 @@
+{
+  "file": "Mirrored.blend",
+  "blender": "4.4.3",
+  "evaluated": 116,
+  "bones": 64,
+  "checked_joints": 16,
+  "joint_max_error_mm": 0.001272196181922644,
+  "joint_worst_frame": 6,
+  "minimum_shoe_mesh_z_mm": [
+    1.4477,
+    1.4478
+  ],
+  "camera_bounds_diagonal_m": 0.0,
+  "audio_bytes": 0,
+  "markers": 1,
+  "ok": true
+}

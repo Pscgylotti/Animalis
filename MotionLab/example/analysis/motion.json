@@ -1,0 +1,2414 @@
+{
+  "title": "WAVEFILE / Sola",
+  "version": 1,
+  "source_start": 0.0,
+  "source_end": 2861.0,
+  "frames": 2862,
+  "rate": 1.0,
+  "fps": 30,
+  "seconds": 95.4,
+  "sound_packed": true,
+  "input": {
+    "source": "初音ミク",
+    "last_frame": 2809,
+    "fps": 30,
+    "bones": 140,
+    "bone_keys": 14160,
+    "morphs": 31,
+    "morph_keys": 1279,
+    "camera_keys": 0,
+    "ortho_frames": [],
+    "ik_switches": 0
+  },
+  "camera": {
+    "source": "WAVEFILE • doramata / Takahiro / Sola stage adaptation",
+    "last_frame": 2816,
+    "fps": 30,
+    "bones": 0,
+    "bone_keys": 0,
+    "morphs": 0,
+    "morph_keys": 0,
+    "camera_keys": 70,
+    "ortho_frames": [],
+    "ik_switches": 0
+  },
+  "tag_names": {
+    "air": "双脚离地",
+    "clasp": "双手靠拢",
+    "open": "展开双臂",
+    "reach": "双手上举",
+    "one": "单手上举",
+    "turn": "快速转身",
+    "wink": "眨单眼",
+    "closed": "闭眼",
+    "low": "降低重心"
+  },
+  "shot_count": 30,
+  "event_count": 144,
+  "events": [
+    {
+      "type": "closed",
+      "label": "闭眼",
+      "first": 1,
+      "last": 109,
+      "peak": 1,
+      "source": 0.0,
+      "time": 0.0
+    },
+    {
+      "type": "open",
+      "label": "展开双臂",
+      "first": 188,
+      "last": 193,
+      "peak": 192,
+      "source": 191.0,
+      "time": 6.3667
+    },
+    {
+      "type": "air",
+      "label": "双脚离地",
+      "first": 224,
+      "last": 227,
+      "peak": 225,
+      "source": 224.0,
+      "time": 7.4667
+    },
+    {
+      "type": "one",
+      "label": "单手上举",
+      "first": 241,
+      "last": 248,
+      "peak": 242,
+      "source": 241.0,
+      "time": 8.0333
+    },
+    {
+      "type": "closed",
+      "label": "闭眼",
+      "first": 242,
+      "last": 247,
+      "peak": 242,
+      "source": 241.0,
+      "time": 8.0333
+    },
+    {
+      "type": "open",
+      "label": "展开双臂",
+      "first": 248,
+      "last": 262,
+      "peak": 258,
+      "source": 257.0,
+      "time": 8.5667
+    },
+    {
+      "type": "clasp",
+      "label": "双手靠拢",
+      "first": 284,
+      "last": 364,
+      "peak": 288,
+      "source": 287.0,
+      "time": 9.5667
+    },
+    {
+      "type": "closed",
+      "label": "闭眼",
+      "first": 291,
+      "last": 301,
+      "peak": 292,
+      "source": 291.0,
+      "time": 9.7
+    },
+    {
+      "type": "low",
+      "label": "降低重心",
+      "first": 294,
+      "last": 297,
+      "peak": 296,
+      "source": 295.0,
+      "time": 9.8333
+    },
+    {
+      "type": "closed",
+      "label": "闭眼",
+      "first": 340,
+      "last": 358,
+      "peak": 340,
+      "source": 339.0,
+      "time": 11.3
+    },
+    {
+      "type": "low",
+      "label": "降低重心",
+      "first": 348,
+      "last": 355,
+      "peak": 352,
+      "source": 351.0,
+      "time": 11.7
+    },
+    {
+      "type": "closed",
+      "label": "闭眼",
+      "first": 400,
+      "last": 406,
+      "peak": 400,
+      "source": 399.0,
+      "time": 13.3
+    },
+    {
+      "type": "low",
+      "label": "降低重心",
+      "first": 399,
+      "last": 401,
+      "peak": 400,
+      "source": 399.0,
+      "time": 13.3
+    },
+    {
+      "type": "open",
+      "label": "展开双臂",
+      "first": 401,
+      "last": 412,
+      "peak": 405,
+      "source": 404.0,
+      "time": 13.4667
+    },
+    {
+      "type": "air",
+      "label": "双脚离地",
+      "first": 407,
+      "last": 411,
+      "peak": 410,
+      "source": 409.0,
+      "time": 13.6333
+    },
+    {
+      "type": "low",
+      "label": "降低重心",
+      "first": 426,
+      "last": 430,
+      "peak": 428,
+      "source": 427.0,
+      "time": 14.2333
+    },
+    {
+      "type": "air",
+      "label": "双脚离地",
+      "first": 436,
+      "last": 438,
+      "peak": 438,
+      "source": 437.0,
+      "time": 14.5667
+    },
+    {
+      "type": "open",
+      "label": "展开双臂",
+      "first": 427,
+      "last": 440,
+      "peak": 438,
+      "source": 437.0,
+      "time": 14.5667
+    },
+    {
+      "type": "low",
+      "label": "降低重心",
+      "first": 455,
+      "last": 457,
+      "peak": 456,
+      "source": 455.0,
+      "time": 15.1667
+    },
+    {
+      "type": "open",
+      "label": "展开双臂",
+      "first": 460,
+      "last": 463,
+      "peak": 462,
+      "source": 461.0,
+      "time": 15.3667
+    },
+    {
+      "type": "low",
+      "label": "降低重心",
+      "first": 469,
+      "last": 471,
+      "peak": 470,
+      "source": 469.0,
+      "time": 15.6333
+    },
+    {
+      "type": "turn",
+      "label": "快速转身",
+      "first": 478,
+      "last": 503,
+      "peak": 481,
+      "source": 480.0,
+      "time": 16.0
+    },
+    {
+      "type": "reach",
+      "label": "双手上举",
+      "first": 474,
+      "last": 500,
+      "peak": 494,
+      "source": 493.0,
+      "time": 16.4333
+    },
+    {
+      "type": "open",
+      "label": "展开双臂",
+      "first": 500,
+      "last": 508,
+      "peak": 504,
+      "source": 503.0,
+      "time": 16.7667
+    },
+    {
+      "type": "closed",
+      "label": "闭眼",
+      "first": 508,
+      "last": 512,
+      "peak": 508,
+      "source": 507.0,
+      "time": 16.9
+    },
+    {
+      "type": "low",
+      "label": "降低重心",
+      "first": 509,
+      "last": 513,
+      "peak": 512,
+      "source": 511.0,
+      "time": 17.0333
+    },
+    {
+      "type": "open",
+      "label": "展开双臂",
+      "first": 519,
+      "last": 523,
+      "peak": 521,
+      "source": 520.0,
+      "time": 17.3333
+    },
+    {
+      "type": "low",
+      "label": "降低重心",
+      "first": 536,
+      "last": 539,
+      "peak": 538,
+      "source": 537.0,
+      "time": 17.9
+    },
+    {
+      "type": "clasp",
+      "label": "双手靠拢",
+      "first": 539,
+      "last": 550,
+      "peak": 549,
+      "source": 548.0,
+      "time": 18.2667
+    },
+    {
+      "type": "air",
+      "label": "双脚离地",
+      "first": 555,
+      "last": 558,
+      "peak": 558,
+      "source": 557.0,
+      "time": 18.5667
+    },
+    {
+      "type": "open",
+      "label": "展开双臂",
+      "first": 557,
+      "last": 566,
+      "peak": 564,
+      "source": 563.0,
+      "time": 18.7667
+    },
+    {
+      "type": "open",
+      "label": "展开双臂",
+      "first": 582,
+      "last": 628,
+      "peak": 586,
+      "source": 585.0,
+      "time": 19.5
+    },
+    {
+      "type": "one",
+      "label": "单手上举",
+      "first": 581,
+      "last": 593,
+      "peak": 586,
+      "source": 585.0,
+      "time": 19.5
+    },
+    {
+      "type": "low",
+      "label": "降低重心",
+      "first": 614,
+      "last": 617,
+      "peak": 616,
+      "source": 615.0,
+      "time": 20.5
+    },
+    {
+      "type": "low",
+      "label": "降低重心",
+      "first": 640,
+      "last": 643,
+      "peak": 642,
+      "source": 641.0,
+      "time": 21.3667
+    },
+    {
+      "type": "open",
+      "label": "展开双臂",
+      "first": 640,
+      "last": 668,
+      "peak": 664,
+      "source": 663.0,
+      "time": 22.1
+    },
+    {
+      "type": "low",
+      "label": "降低重心",
+      "first": 669,
+      "last": 671,
+      "peak": 670,
+      "source": 669.0,
+      "time": 22.3
+    },
+    {
+      "type": "air",
+      "label": "双脚离地",
+      "first": 689,
+      "last": 692,
+      "peak": 692,
+      "source": 691.0,
+      "time": 23.0333
+    },
+    {
+      "type": "turn",
+      "label": "快速转身",
+      "first": 685,
+      "last": 712,
+      "peak": 697,
+      "source": 696.0,
+      "time": 23.2
+    },
+    {
+      "type": "air",
+      "label": "双脚离地",
+      "first": 716,
+      "last": 718,
+      "peak": 718,
+      "source": 717.0,
+      "time": 23.9
+    },
+    {
+      "type": "closed",
+      "label": "闭眼",
+      "first": 731,
+      "last": 756,
+      "peak": 732,
+      "source": 731.0,
+      "time": 24.3667
+    },
+    {
+      "type": "low",
+      "label": "降低重心",
+      "first": 724,
+      "last": 747,
+      "peak": 746,
+      "source": 745.0,
+      "time": 24.8333
+    },
+    {
+      "type": "reach",
+      "label": "双手上举",
+      "first": 770,
+      "last": 772,
+      "peak": 772,
+      "source": 771.0,
+      "time": 25.7
+    },
+    {
+      "type": "low",
+      "label": "降低重心",
+      "first": 776,
+      "last": 790,
+      "peak": 786,
+      "source": 785.0,
+      "time": 26.1667
+    },
+    {
+      "type": "open",
+      "label": "展开双臂",
+      "first": 788,
+      "last": 799,
+      "peak": 795,
+      "source": 794.0,
+      "time": 26.4667
+    },
+    {
+      "type": "closed",
+      "label": "闭眼",
+      "first": 806,
+      "last": 811,
+      "peak": 806,
+      "source": 805.0,
+      "time": 26.8333
+    },
+    {
+      "type": "air",
+      "label": "双脚离地",
+      "first": 819,
+      "last": 826,
+      "peak": 824,
+      "source": 823.0,
+      "time": 27.4333
+    },
+    {
+      "type": "wink",
+      "label": "眨单眼",
+      "first": 837,
+      "last": 847,
+      "peak": 838,
+      "source": 837.0,
+      "time": 27.9
+    },
+    {
+      "type": "low",
+      "label": "降低重心",
+      "first": 841,
+      "last": 844,
+      "peak": 844,
+      "source": 843.0,
+      "time": 28.1
+    },
+    {
+      "type": "air",
+      "label": "双脚离地",
+      "first": 847,
+      "last": 854,
+      "peak": 851,
+      "source": 850.0,
+      "time": 28.3333
+    },
+    {
+      "type": "closed",
+      "label": "闭眼",
+      "first": 863,
+      "last": 866,
+      "peak": 864,
+      "source": 863.0,
+      "time": 28.7667
+    },
+    {
+      "type": "clasp",
+      "label": "双手靠拢",
+      "first": 906,
+      "last": 922,
+      "peak": 908,
+      "source": 907.0,
+      "time": 30.2333
+    },
+    {
+      "type": "low",
+      "label": "降低重心",
+      "first": 922,
+      "last": 924,
+      "peak": 922,
+      "source": 921.0,
+      "time": 30.7
+    },
+    {
+      "type": "closed",
+      "label": "闭眼",
+      "first": 933,
+      "last": 938,
+      "peak": 933,
+      "source": 932.0,
+      "time": 31.0667
+    },
+    {
+      "type": "open",
+      "label": "展开双臂",
+      "first": 960,
+      "last": 964,
+      "peak": 962,
+      "source": 961.0,
+      "time": 32.0333
+    },
+    {
+      "type": "low",
+      "label": "降低重心",
+      "first": 947,
+      "last": 966,
+      "peak": 964,
+      "source": 963.0,
+      "time": 32.1
+    },
+    {
+      "type": "open",
+      "label": "展开双臂",
+      "first": 985,
+      "last": 1028,
+      "peak": 987,
+      "source": 986.0,
+      "time": 32.8667
+    },
+    {
+      "type": "low",
+      "label": "降低重心",
+      "first": 985,
+      "last": 1002,
+      "peak": 988,
+      "source": 987.0,
+      "time": 32.9
+    },
+    {
+      "type": "turn",
+      "label": "快速转身",
+      "first": 1002,
+      "last": 1004,
+      "peak": 1004,
+      "source": 1003.0,
+      "time": 33.4333
+    },
+    {
+      "type": "low",
+      "label": "降低重心",
+      "first": 1013,
+      "last": 1017,
+      "peak": 1015,
+      "source": 1014.0,
+      "time": 33.8
+    },
+    {
+      "type": "air",
+      "label": "双脚离地",
+      "first": 1024,
+      "last": 1038,
+      "peak": 1037,
+      "source": 1036.0,
+      "time": 34.5333
+    },
+    {
+      "type": "low",
+      "label": "降低重心",
+      "first": 1069,
+      "last": 1081,
+      "peak": 1071,
+      "source": 1070.0,
+      "time": 35.6667
+    },
+    {
+      "type": "reach",
+      "label": "双手上举",
+      "first": 1075,
+      "last": 1088,
+      "peak": 1080,
+      "source": 1079.0,
+      "time": 35.9667
+    },
+    {
+      "type": "low",
+      "label": "降低重心",
+      "first": 1111,
+      "last": 1113,
+      "peak": 1111,
+      "source": 1110.0,
+      "time": 37.0
+    },
+    {
+      "type": "closed",
+      "label": "闭眼",
+      "first": 1126,
+      "last": 1131,
+      "peak": 1127,
+      "source": 1126.0,
+      "time": 37.5333
+    },
+    {
+      "type": "low",
+      "label": "降低重心",
+      "first": 1126,
+      "last": 1128,
+      "peak": 1127,
+      "source": 1126.0,
+      "time": 37.5333
+    },
+    {
+      "type": "clasp",
+      "label": "双手靠拢",
+      "first": 1104,
+      "last": 1142,
+      "peak": 1134,
+      "source": 1133.0,
+      "time": 37.7667
+    },
+    {
+      "type": "reach",
+      "label": "双手上举",
+      "first": 1144,
+      "last": 1155,
+      "peak": 1150,
+      "source": 1149.0,
+      "time": 38.3
+    },
+    {
+      "type": "reach",
+      "label": "双手上举",
+      "first": 1168,
+      "last": 1177,
+      "peak": 1171,
+      "source": 1170.0,
+      "time": 39.0
+    },
+    {
+      "type": "open",
+      "label": "展开双臂",
+      "first": 1180,
+      "last": 1185,
+      "peak": 1182,
+      "source": 1181.0,
+      "time": 39.3667
+    },
+    {
+      "type": "air",
+      "label": "双脚离地",
+      "first": 1182,
+      "last": 1184,
+      "peak": 1183,
+      "source": 1182.0,
+      "time": 39.4
+    },
+    {
+      "type": "clasp",
+      "label": "双手靠拢",
+      "first": 1198,
+      "last": 1205,
+      "peak": 1204,
+      "source": 1203.0,
+      "time": 40.1
+    },
+    {
+      "type": "closed",
+      "label": "闭眼",
+      "first": 1208,
+      "last": 1221,
+      "peak": 1209,
+      "source": 1208.0,
+      "time": 40.2667
+    },
+    {
+      "type": "open",
+      "label": "展开双臂",
+      "first": 1215,
+      "last": 1226,
+      "peak": 1221,
+      "source": 1220.0,
+      "time": 40.6667
+    },
+    {
+      "type": "closed",
+      "label": "闭眼",
+      "first": 1254,
+      "last": 1262,
+      "peak": 1255,
+      "source": 1254.0,
+      "time": 41.8
+    },
+    {
+      "type": "low",
+      "label": "降低重心",
+      "first": 1254,
+      "last": 1267,
+      "peak": 1260,
+      "source": 1259.0,
+      "time": 41.9667
+    },
+    {
+      "type": "open",
+      "label": "展开双臂",
+      "first": 1299,
+      "last": 1303,
+      "peak": 1301,
+      "source": 1300.0,
+      "time": 43.3333
+    },
+    {
+      "type": "closed",
+      "label": "闭眼",
+      "first": 1304,
+      "last": 1314,
+      "peak": 1305,
+      "source": 1304.0,
+      "time": 43.4667
+    },
+    {
+      "type": "open",
+      "label": "展开双臂",
+      "first": 1351,
+      "last": 1360,
+      "peak": 1356,
+      "source": 1355.0,
+      "time": 45.1667
+    },
+    {
+      "type": "one",
+      "label": "单手上举",
+      "first": 1352,
+      "last": 1359,
+      "peak": 1357,
+      "source": 1356.0,
+      "time": 45.2
+    },
+    {
+      "type": "closed",
+      "label": "闭眼",
+      "first": 1379,
+      "last": 1423,
+      "peak": 1396,
+      "source": 1395.0,
+      "time": 46.5
+    },
+    {
+      "type": "clasp",
+      "label": "双手靠拢",
+      "first": 1397,
+      "last": 1425,
+      "peak": 1399,
+      "source": 1398.0,
+      "time": 46.6
+    },
+    {
+      "type": "low",
+      "label": "降低重心",
+      "first": 1408,
+      "last": 1413,
+      "peak": 1411,
+      "source": 1410.0,
+      "time": 47.0
+    },
+    {
+      "type": "low",
+      "label": "降低重心",
+      "first": 1490,
+      "last": 1494,
+      "peak": 1493,
+      "source": 1492.0,
+      "time": 49.7333
+    },
+    {
+      "type": "air",
+      "label": "双脚离地",
+      "first": 1498,
+      "last": 1501,
+      "peak": 1501,
+      "source": 1500.0,
+      "time": 50.0
+    },
+    {
+      "type": "turn",
+      "label": "快速转身",
+      "first": 1534,
+      "last": 1559,
+      "peak": 1546,
+      "source": 1545.0,
+      "time": 51.5
+    },
+    {
+      "type": "open",
+      "label": "展开双臂",
+      "first": 1560,
+      "last": 1602,
+      "peak": 1578,
+      "source": 1577.0,
+      "time": 52.5667
+    },
+    {
+      "type": "one",
+      "label": "单手上举",
+      "first": 1575,
+      "last": 1602,
+      "peak": 1587,
+      "source": 1586.0,
+      "time": 52.8667
+    },
+    {
+      "type": "reach",
+      "label": "双手上举",
+      "first": 1607,
+      "last": 1615,
+      "peak": 1610,
+      "source": 1609.0,
+      "time": 53.6333
+    },
+    {
+      "type": "closed",
+      "label": "闭眼",
+      "first": 1619,
+      "last": 1673,
+      "peak": 1619,
+      "source": 1618.0,
+      "time": 53.9333
+    },
+    {
+      "type": "one",
+      "label": "单手上举",
+      "first": 1622,
+      "last": 1668,
+      "peak": 1659,
+      "source": 1658.0,
+      "time": 55.2667
+    },
+    {
+      "type": "open",
+      "label": "展开双臂",
+      "first": 1637,
+      "last": 1702,
+      "peak": 1698,
+      "source": 1697.0,
+      "time": 56.5667
+    },
+    {
+      "type": "low",
+      "label": "降低重心",
+      "first": 1827,
+      "last": 1830,
+      "peak": 1829,
+      "source": 1828.0,
+      "time": 60.9333
+    },
+    {
+      "type": "turn",
+      "label": "快速转身",
+      "first": 1830,
+      "last": 1840,
+      "peak": 1836,
+      "source": 1835.0,
+      "time": 61.1667
+    },
+    {
+      "type": "reach",
+      "label": "双手上举",
+      "first": 1839,
+      "last": 1848,
+      "peak": 1842,
+      "source": 1841.0,
+      "time": 61.3667
+    },
+    {
+      "type": "closed",
+      "label": "闭眼",
+      "first": 1854,
+      "last": 1860,
+      "peak": 1855,
+      "source": 1854.0,
+      "time": 61.8
+    },
+    {
+      "type": "low",
+      "label": "降低重心",
+      "first": 1850,
+      "last": 1855,
+      "peak": 1855,
+      "source": 1854.0,
+      "time": 61.8
+    },
+    {
+      "type": "reach",
+      "label": "双手上举",
+      "first": 1861,
+      "last": 1870,
+      "peak": 1865,
+      "source": 1864.0,
+      "time": 62.1333
+    },
+    {
+      "type": "one",
+      "label": "单手上举",
+      "first": 1882,
+      "last": 1886,
+      "peak": 1886,
+      "source": 1885.0,
+      "time": 62.8333
+    },
+    {
+      "type": "open",
+      "label": "展开双臂",
+      "first": 1884,
+      "last": 1898,
+      "peak": 1891,
+      "source": 1890.0,
+      "time": 63.0
+    },
+    {
+      "type": "reach",
+      "label": "双手上举",
+      "first": 1889,
+      "last": 1895,
+      "peak": 1892,
+      "source": 1891.0,
+      "time": 63.0333
+    },
+    {
+      "type": "one",
+      "label": "单手上举",
+      "first": 1898,
+      "last": 1901,
+      "peak": 1898,
+      "source": 1897.0,
+      "time": 63.2333
+    },
+    {
+      "type": "open",
+      "label": "展开双臂",
+      "first": 1913,
+      "last": 1918,
+      "peak": 1915,
+      "source": 1914.0,
+      "time": 63.8
+    },
+    {
+      "type": "reach",
+      "label": "双手上举",
+      "first": 1914,
+      "last": 1921,
+      "peak": 1917,
+      "source": 1916.0,
+      "time": 63.8667
+    },
+    {
+      "type": "low",
+      "label": "降低重心",
+      "first": 1932,
+      "last": 1946,
+      "peak": 1945,
+      "source": 1944.0,
+      "time": 64.8
+    },
+    {
+      "type": "air",
+      "label": "双脚离地",
+      "first": 1951,
+      "last": 1953,
+      "peak": 1953,
+      "source": 1952.0,
+      "time": 65.0667
+    },
+    {
+      "type": "open",
+      "label": "展开双臂",
+      "first": 1947,
+      "last": 1956,
+      "peak": 1954,
+      "source": 1953.0,
+      "time": 65.1
+    },
+    {
+      "type": "low",
+      "label": "降低重心",
+      "first": 1971,
+      "last": 1974,
+      "peak": 1973,
+      "source": 1972.0,
+      "time": 65.7333
+    },
+    {
+      "type": "open",
+      "label": "展开双臂",
+      "first": 1975,
+      "last": 1983,
+      "peak": 1979,
+      "source": 1978.0,
+      "time": 65.9333
+    },
+    {
+      "type": "air",
+      "label": "双脚离地",
+      "first": 1978,
+      "last": 1981,
+      "peak": 1981,
+      "source": 1980.0,
+      "time": 66.0
+    },
+    {
+      "type": "low",
+      "label": "降低重心",
+      "first": 1997,
+      "last": 2013,
+      "peak": 2012,
+      "source": 2011.0,
+      "time": 67.0333
+    },
+    {
+      "type": "turn",
+      "label": "快速转身",
+      "first": 2001,
+      "last": 2042,
+      "peak": 2027,
+      "source": 2026.0,
+      "time": 67.5333
+    },
+    {
+      "type": "open",
+      "label": "展开双臂",
+      "first": 2058,
+      "last": 2063,
+      "peak": 2060,
+      "source": 2059.0,
+      "time": 68.6333
+    },
+    {
+      "type": "low",
+      "label": "降低重心",
+      "first": 2076,
+      "last": 2080,
+      "peak": 2078,
+      "source": 2077.0,
+      "time": 69.2333
+    },
+    {
+      "type": "clasp",
+      "label": "双手靠拢",
+      "first": 2085,
+      "last": 2093,
+      "peak": 2088,
+      "source": 2087.0,
+      "time": 69.5667
+    },
+    {
+      "type": "open",
+      "label": "展开双臂",
+      "first": 2101,
+      "last": 2107,
+      "peak": 2104,
+      "source": 2103.0,
+      "time": 70.1
+    },
+    {
+      "type": "reach",
+      "label": "双手上举",
+      "first": 2084,
+      "last": 2111,
+      "peak": 2110,
+      "source": 2109.0,
+      "time": 70.3
+    },
+    {
+      "type": "clasp",
+      "label": "双手靠拢",
+      "first": 2112,
+      "last": 2118,
+      "peak": 2113,
+      "source": 2112.0,
+      "time": 70.4
+    },
+    {
+      "type": "low",
+      "label": "降低重心",
+      "first": 2116,
+      "last": 2120,
+      "peak": 2118,
+      "source": 2117.0,
+      "time": 70.5667
+    },
+    {
+      "type": "air",
+      "label": "双脚离地",
+      "first": 2127,
+      "last": 2130,
+      "peak": 2128,
+      "source": 2127.0,
+      "time": 70.9
+    },
+    {
+      "type": "one",
+      "label": "单手上举",
+      "first": 2120,
+      "last": 2133,
+      "peak": 2128,
+      "source": 2127.0,
+      "time": 70.9
+    },
+    {
+      "type": "turn",
+      "label": "快速转身",
+      "first": 2129,
+      "last": 2131,
+      "peak": 2129,
+      "source": 2128.0,
+      "time": 70.9333
+    },
+    {
+      "type": "open",
+      "label": "展开双臂",
+      "first": 2125,
+      "last": 2137,
+      "peak": 2133,
+      "source": 2132.0,
+      "time": 71.0667
+    },
+    {
+      "type": "low",
+      "label": "降低重心",
+      "first": 2155,
+      "last": 2158,
+      "peak": 2158,
+      "source": 2157.0,
+      "time": 71.9
+    },
+    {
+      "type": "air",
+      "label": "双脚离地",
+      "first": 2162,
+      "last": 2166,
+      "peak": 2166,
+      "source": 2165.0,
+      "time": 72.1667
+    },
+    {
+      "type": "closed",
+      "label": "闭眼",
+      "first": 2165,
+      "last": 2173,
+      "peak": 2166,
+      "source": 2165.0,
+      "time": 72.1667
+    },
+    {
+      "type": "open",
+      "label": "展开双臂",
+      "first": 2157,
+      "last": 2204,
+      "peak": 2194,
+      "source": 2193.0,
+      "time": 73.1
+    },
+    {
+      "type": "closed",
+      "label": "闭眼",
+      "first": 2224,
+      "last": 2242,
+      "peak": 2226,
+      "source": 2225.0,
+      "time": 74.1667
+    },
+    {
+      "type": "reach",
+      "label": "双手上举",
+      "first": 2243,
+      "last": 2273,
+      "peak": 2260,
+      "source": 2259.0,
+      "time": 75.3
+    },
+    {
+      "type": "closed",
+      "label": "闭眼",
+      "first": 2369,
+      "last": 2413,
+      "peak": 2370,
+      "source": 2369.0,
+      "time": 78.9667
+    },
+    {
+      "type": "open",
+      "label": "展开双臂",
+      "first": 2417,
+      "last": 2424,
+      "peak": 2420,
+      "source": 2419.0,
+      "time": 80.6333
+    },
+    {
+      "type": "closed",
+      "label": "闭眼",
+      "first": 2426,
+      "last": 2436,
+      "peak": 2426,
+      "source": 2425.0,
+      "time": 80.8333
+    },
+    {
+      "type": "air",
+      "label": "双脚离地",
+      "first": 2436,
+      "last": 2441,
+      "peak": 2440,
+      "source": 2439.0,
+      "time": 81.3
+    },
+    {
+      "type": "open",
+      "label": "展开双臂",
+      "first": 2456,
+      "last": 2460,
+      "peak": 2459,
+      "source": 2458.0,
+      "time": 81.9333
+    },
+    {
+      "type": "reach",
+      "label": "双手上举",
+      "first": 2491,
+      "last": 2499,
+      "peak": 2498,
+      "source": 2497.0,
+      "time": 83.2333
+    },
+    {
+      "type": "open",
+      "label": "展开双臂",
+      "first": 2500,
+      "last": 2588,
+      "peak": 2517,
+      "source": 2516.0,
+      "time": 83.8667
+    },
+    {
+      "type": "one",
+      "label": "单手上举",
+      "first": 2535,
+      "last": 2549,
+      "peak": 2542,
+      "source": 2541.0,
+      "time": 84.7
+    },
+    {
+      "type": "low",
+      "label": "降低重心",
+      "first": 2590,
+      "last": 2602,
+      "peak": 2596,
+      "source": 2595.0,
+      "time": 86.5
+    },
+    {
+      "type": "one",
+      "label": "单手上举",
+      "first": 2561,
+      "last": 2657,
+      "peak": 2624,
+      "source": 2623.0,
+      "time": 87.4333
+    },
+    {
+      "type": "open",
+      "label": "展开双臂",
+      "first": 2605,
+      "last": 2657,
+      "peak": 2633,
+      "source": 2632.0,
+      "time": 87.7333
+    },
+    {
+      "type": "clasp",
+      "label": "双手靠拢",
+      "first": 2690,
+      "last": 2718,
+      "peak": 2695,
+      "source": 2694.0,
+      "time": 89.8
+    },
+    {
+      "type": "clasp",
+      "label": "双手靠拢",
+      "first": 2730,
+      "last": 2758,
+      "peak": 2756,
+      "source": 2755.0,
+      "time": 91.8333
+    },
+    {
+      "type": "reach",
+      "label": "双手上举",
+      "first": 2764,
+      "last": 2774,
+      "peak": 2770,
+      "source": 2769.0,
+      "time": 92.3
+    },
+    {
+      "type": "closed",
+      "label": "闭眼",
+      "first": 2779,
+      "last": 2862,
+      "peak": 2781,
+      "source": 2780.0,
+      "time": 92.6667
+    }
+  ],
+  "shots": [
+    {
+      "id": 1,
+      "first": 1,
+      "last": 242,
+      "peak": 192,
+      "source": 191.0,
+      "time": 6.3667,
+      "mean_joint_speed_m_s": 0.2506,
+      "tags": [
+        "闭眼",
+        "展开双臂",
+        "双脚离地",
+        "单手上举"
+      ]
+    },
+    {
+      "id": 2,
+      "first": 243,
+      "last": 302,
+      "peak": 258,
+      "source": 257.0,
+      "time": 8.5667,
+      "mean_joint_speed_m_s": 0.4121,
+      "tags": [
+        "展开双臂",
+        "双手靠拢",
+        "闭眼",
+        "降低重心"
+      ]
+    },
+    {
+      "id": 3,
+      "first": 303,
+      "last": 409,
+      "peak": 405,
+      "source": 404.0,
+      "time": 13.4667,
+      "mean_joint_speed_m_s": 0.4969,
+      "tags": [
+        "闭眼",
+        "降低重心",
+        "展开双臂"
+      ]
+    },
+    {
+      "id": 4,
+      "first": 410,
+      "last": 463,
+      "peak": 438,
+      "source": 437.0,
+      "time": 14.5667,
+      "mean_joint_speed_m_s": 1.2858,
+      "tags": [
+        "双脚离地",
+        "降低重心",
+        "展开双臂"
+      ]
+    },
+    {
+      "id": 5,
+      "first": 464,
+      "last": 515,
+      "peak": 494,
+      "source": 493.0,
+      "time": 16.4333,
+      "mean_joint_speed_m_s": 1.3047,
+      "tags": [
+        "降低重心",
+        "快速转身",
+        "双手上举",
+        "展开双臂",
+        "闭眼"
+      ]
+    },
+    {
+      "id": 6,
+      "first": 516,
+      "last": 595,
+      "peak": 558,
+      "source": 557.0,
+      "time": 18.5667,
+      "mean_joint_speed_m_s": 0.8084,
+      "tags": [
+        "展开双臂",
+        "降低重心",
+        "双手靠拢",
+        "双脚离地",
+        "单手上举"
+      ]
+    },
+    {
+      "id": 7,
+      "first": 596,
+      "last": 683,
+      "peak": 664,
+      "source": 663.0,
+      "time": 22.1,
+      "mean_joint_speed_m_s": 1.1672,
+      "tags": [
+        "降低重心",
+        "展开双臂"
+      ]
+    },
+    {
+      "id": 8,
+      "first": 684,
+      "last": 833,
+      "peak": 772,
+      "source": 771.0,
+      "time": 25.7,
+      "mean_joint_speed_m_s": 0.8093,
+      "tags": [
+        "双脚离地",
+        "快速转身",
+        "闭眼",
+        "降低重心",
+        "双手上举",
+        "展开双臂"
+      ]
+    },
+    {
+      "id": 9,
+      "first": 834,
+      "last": 857,
+      "peak": 851,
+      "source": 850.0,
+      "time": 28.3333,
+      "mean_joint_speed_m_s": 0.7868,
+      "tags": [
+        "眨单眼",
+        "降低重心",
+        "双脚离地"
+      ]
+    },
+    {
+      "id": 10,
+      "first": 858,
+      "last": 889,
+      "peak": 873,
+      "source": 872.0,
+      "time": 29.0667,
+      "mean_joint_speed_m_s": 0.8049,
+      "tags": [
+        "闭眼"
+      ]
+    },
+    {
+      "id": 11,
+      "first": 890,
+      "last": 942,
+      "peak": 908,
+      "source": 907.0,
+      "time": 30.2333,
+      "mean_joint_speed_m_s": 0.7719,
+      "tags": [
+        "双手靠拢",
+        "降低重心",
+        "闭眼"
+      ]
+    },
+    {
+      "id": 12,
+      "first": 943,
+      "last": 983,
+      "peak": 962,
+      "source": 961.0,
+      "time": 32.0333,
+      "mean_joint_speed_m_s": 1.2894,
+      "tags": [
+        "展开双臂",
+        "降低重心"
+      ]
+    },
+    {
+      "id": 13,
+      "first": 984,
+      "last": 1049,
+      "peak": 1004,
+      "source": 1003.0,
+      "time": 33.4333,
+      "mean_joint_speed_m_s": 1.1636,
+      "tags": [
+        "展开双臂",
+        "降低重心",
+        "快速转身",
+        "双脚离地"
+      ]
+    },
+    {
+      "id": 14,
+      "first": 1050,
+      "last": 1100,
+      "peak": 1080,
+      "source": 1079.0,
+      "time": 35.9667,
+      "mean_joint_speed_m_s": 0.5193,
+      "tags": [
+        "降低重心",
+        "双手上举"
+      ]
+    },
+    {
+      "id": 15,
+      "first": 1101,
+      "last": 1151,
+      "peak": 1134,
+      "source": 1133.0,
+      "time": 37.7667,
+      "mean_joint_speed_m_s": 0.6202,
+      "tags": [
+        "降低重心",
+        "闭眼",
+        "双手靠拢",
+        "双手上举"
+      ]
+    },
+    {
+      "id": 16,
+      "first": 1152,
+      "last": 1235,
+      "peak": 1204,
+      "source": 1203.0,
+      "time": 40.1,
+      "mean_joint_speed_m_s": 0.99,
+      "tags": [
+        "双手上举",
+        "展开双臂",
+        "双脚离地",
+        "双手靠拢",
+        "闭眼"
+      ]
+    },
+    {
+      "id": 17,
+      "first": 1236,
+      "last": 1355,
+      "peak": 1301,
+      "source": 1300.0,
+      "time": 43.3333,
+      "mean_joint_speed_m_s": 0.5514,
+      "tags": [
+        "闭眼",
+        "降低重心",
+        "展开双臂"
+      ]
+    },
+    {
+      "id": 18,
+      "first": 1356,
+      "last": 1457,
+      "peak": 1399,
+      "source": 1398.0,
+      "time": 46.6,
+      "mean_joint_speed_m_s": 0.5023,
+      "tags": [
+        "展开双臂",
+        "单手上举",
+        "闭眼",
+        "双手靠拢",
+        "降低重心"
+      ]
+    },
+    {
+      "id": 19,
+      "first": 1458,
+      "last": 1569,
+      "peak": 1501,
+      "source": 1500.0,
+      "time": 50.0,
+      "mean_joint_speed_m_s": 1.2298,
+      "tags": [
+        "降低重心",
+        "双脚离地",
+        "快速转身"
+      ]
+    },
+    {
+      "id": 20,
+      "first": 1570,
+      "last": 1715,
+      "peak": 1659,
+      "source": 1658.0,
+      "time": 55.2667,
+      "mean_joint_speed_m_s": 0.2887,
+      "tags": [
+        "展开双臂",
+        "单手上举",
+        "双手上举",
+        "闭眼"
+      ]
+    },
+    {
+      "id": 21,
+      "first": 1716,
+      "last": 1849,
+      "peak": 1836,
+      "source": 1835.0,
+      "time": 61.1667,
+      "mean_joint_speed_m_s": 0.7831,
+      "tags": [
+        "降低重心",
+        "快速转身",
+        "双手上举"
+      ]
+    },
+    {
+      "id": 22,
+      "first": 1850,
+      "last": 1955,
+      "peak": 1898,
+      "source": 1897.0,
+      "time": 63.2333,
+      "mean_joint_speed_m_s": 0.9614,
+      "tags": [
+        "闭眼",
+        "降低重心",
+        "双手上举",
+        "单手上举",
+        "展开双臂",
+        "双脚离地"
+      ]
+    },
+    {
+      "id": 23,
+      "first": 1956,
+      "last": 2062,
+      "peak": 2027,
+      "source": 2026.0,
+      "time": 67.5333,
+      "mean_joint_speed_m_s": 1.227,
+      "tags": [
+        "降低重心",
+        "展开双臂",
+        "双脚离地",
+        "快速转身"
+      ]
+    },
+    {
+      "id": 24,
+      "first": 2063,
+      "last": 2142,
+      "peak": 2104,
+      "source": 2103.0,
+      "time": 70.1,
+      "mean_joint_speed_m_s": 0.8539,
+      "tags": [
+        "降低重心",
+        "双手靠拢",
+        "展开双臂",
+        "双手上举",
+        "双脚离地",
+        "单手上举",
+        "快速转身"
+      ]
+    },
+    {
+      "id": 25,
+      "first": 2143,
+      "last": 2209,
+      "peak": 2166,
+      "source": 2165.0,
+      "time": 72.1667,
+      "mean_joint_speed_m_s": 1.2229,
+      "tags": [
+        "降低重心",
+        "双脚离地",
+        "闭眼",
+        "展开双臂"
+      ]
+    },
+    {
+      "id": 26,
+      "first": 2210,
+      "last": 2247,
+      "peak": 2228,
+      "source": 2227.0,
+      "time": 74.2333,
+      "mean_joint_speed_m_s": 0.7948,
+      "tags": [
+        "闭眼"
+      ]
+    },
+    {
+      "id": 27,
+      "first": 2248,
+      "last": 2356,
+      "peak": 2260,
+      "source": 2259.0,
+      "time": 75.3,
+      "mean_joint_speed_m_s": 0.5415,
+      "tags": [
+        "双手上举"
+      ]
+    },
+    {
+      "id": 28,
+      "first": 2357,
+      "last": 2539,
+      "peak": 2440,
+      "source": 2439.0,
+      "time": 81.3,
+      "mean_joint_speed_m_s": 0.4749,
+      "tags": [
+        "闭眼",
+        "展开双臂",
+        "双脚离地",
+        "双手上举"
+      ]
+    },
+    {
+      "id": 29,
+      "first": 2540,
+      "last": 2816,
+      "peak": 2695,
+      "source": 2694.0,
+      "time": 89.8,
+      "mean_joint_speed_m_s": 0.2219,
+      "tags": [
+        "单手上举",
+        "降低重心",
+        "展开双臂",
+        "双手靠拢",
+        "双手上举",
+        "闭眼"
+      ]
+    },
+    {
+      "id": 30,
+      "first": 2817,
+      "last": 2862,
+      "peak": 2839,
+      "source": 2838.0,
+      "time": 94.6,
+      "mean_joint_speed_m_s": 0.0,
+      "tags": []
+    }
+  ],
+  "qa": {
+    "finite": true,
+    "max_quaternion_norm_error": 7.152557373046875e-07,
+    "body_chains": 64,
+    "active_source_tracks_outside_adapter": [
+      "左袖",
+      "右袖"
+    ],
+    "feet": {
+      "L": {
+        "min_sole_mm": 1.447,
+        "penetration_frames": 0,
+        "near_ground_frames": 2267,
+        "ankle_speed_m_s_including_pivots": {
+          "median": 0.0,
+          "p95": 0.9273,
+          "max": 2.7923
+        },
+        "planted_intervals": [
+          [
+            1,
+            176
+          ],
+          [
+            182,
+            187
+          ],
+          [
+            196,
+            221
+          ],
+          [
+            238,
+            377
+          ],
+          [
+            389,
+            400
+          ],
+          [
+            429,
+            433
+          ],
+          [
+            443,
+            459
+          ],
+          [
+            469,
+            473
+          ],
+          [
+            483,
+            491
+          ],
+          [
+            509,
+            516
+          ],
+          [
+            522,
+            552
+          ],
+          [
+            561,
+            567
+          ],
+          [
+            587,
+            592
+          ],
+          [
+            600,
+            608
+          ],
+          [
+            611,
+            615
+          ],
+          [
+            643,
+            646
+          ],
+          [
+            655,
+            663
+          ],
+          [
+            666,
+            673
+          ],
+          [
+            683,
+            686
+          ],
+          [
+            711,
+            714
+          ],
+          [
+            727,
+            751
+          ],
+          [
+            763,
+            771
+          ],
+          [
+            779,
+            785
+          ],
+          [
+            795,
+            801
+          ],
+          [
+            803,
+            806
+          ],
+          [
+            829,
+            844
+          ],
+          [
+            858,
+            863
+          ],
+          [
+            871,
+            874
+          ],
+          [
+            881,
+            889
+          ],
+          [
+            892,
+            928
+          ],
+          [
+            932,
+            940
+          ],
+          [
+            943,
+            953
+          ],
+          [
+            959,
+            964
+          ],
+          [
+            1042,
+            1059
+          ],
+          [
+            1070,
+            1101
+          ],
+          [
+            1112,
+            1152
+          ],
+          [
+            1172,
+            1176
+          ],
+          [
+            1186,
+            1192
+          ],
+          [
+            1214,
+            1221
+          ],
+          [
+            1227,
+            1234
+          ],
+          [
+            1236,
+            1242
+          ],
+          [
+            1252,
+            1278
+          ],
+          [
+            1288,
+            1304
+          ],
+          [
+            1332,
+            1346
+          ],
+          [
+            1354,
+            1430
+          ],
+          [
+            1434,
+            1464
+          ],
+          [
+            1506,
+            1514
+          ],
+          [
+            1516,
+            1522
+          ],
+          [
+            1531,
+            1535
+          ],
+          [
+            1568,
+            1583
+          ],
+          [
+            1590,
+            1599
+          ],
+          [
+            1607,
+            1697
+          ],
+          [
+            1701,
+            1736
+          ],
+          [
+            1760,
+            1786
+          ],
+          [
+            1812,
+            1838
+          ],
+          [
+            1866,
+            1890
+          ],
+          [
+            1916,
+            1926
+          ],
+          [
+            1932,
+            1938
+          ],
+          [
+            1940,
+            1945
+          ],
+          [
+            1985,
+            1992
+          ],
+          [
+            1995,
+            2000
+          ],
+          [
+            2039,
+            2045
+          ],
+          [
+            2051,
+            2069
+          ],
+          [
+            2071,
+            2084
+          ],
+          [
+            2104,
+            2107
+          ],
+          [
+            2118,
+            2123
+          ],
+          [
+            2133,
+            2137
+          ],
+          [
+            2183,
+            2188
+          ],
+          [
+            2196,
+            2213
+          ],
+          [
+            2241,
+            2246
+          ],
+          [
+            2249,
+            2263
+          ],
+          [
+            2291,
+            2320
+          ],
+          [
+            2330,
+            2374
+          ],
+          [
+            2385,
+            2400
+          ],
+          [
+            2412,
+            2433
+          ],
+          [
+            2445,
+            2459
+          ],
+          [
+            2465,
+            2477
+          ],
+          [
+            2491,
+            2505
+          ],
+          [
+            2516,
+            2529
+          ],
+          [
+            2543,
+            2767
+          ],
+          [
+            2771,
+            2862
+          ]
+        ]
+      },
+      "R": {
+        "min_sole_mm": 1.447,
+        "penetration_frames": 0,
+        "near_ground_frames": 2054,
+        "ankle_speed_m_s_including_pivots": {
+          "median": 0.0,
+          "p95": 1.1357,
+          "max": 3.78
+        },
+        "planted_intervals": [
+          [
+            1,
+            181
+          ],
+          [
+            188,
+            217
+          ],
+          [
+            230,
+            387
+          ],
+          [
+            401,
+            404
+          ],
+          [
+            415,
+            428
+          ],
+          [
+            455,
+            463
+          ],
+          [
+            482,
+            485
+          ],
+          [
+            509,
+            515
+          ],
+          [
+            525,
+            552
+          ],
+          [
+            561,
+            567
+          ],
+          [
+            630,
+            643
+          ],
+          [
+            671,
+            676
+          ],
+          [
+            681,
+            684
+          ],
+          [
+            711,
+            714
+          ],
+          [
+            721,
+            761
+          ],
+          [
+            773,
+            779
+          ],
+          [
+            787,
+            793
+          ],
+          [
+            813,
+            817
+          ],
+          [
+            829,
+            844
+          ],
+          [
+            856,
+            873
+          ],
+          [
+            899,
+            928
+          ],
+          [
+            975,
+            979
+          ],
+          [
+            998,
+            1002
+          ],
+          [
+            1012,
+            1021
+          ],
+          [
+            1029,
+            1032
+          ],
+          [
+            1042,
+            1059
+          ],
+          [
+            1068,
+            1097
+          ],
+          [
+            1101,
+            1114
+          ],
+          [
+            1119,
+            1138
+          ],
+          [
+            1151,
+            1168
+          ],
+          [
+            1202,
+            1208
+          ],
+          [
+            1252,
+            1284
+          ],
+          [
+            1305,
+            1332
+          ],
+          [
+            1360,
+            1440
+          ],
+          [
+            1464,
+            1468
+          ],
+          [
+            1478,
+            1484
+          ],
+          [
+            1520,
+            1525
+          ],
+          [
+            1570,
+            1585
+          ],
+          [
+            1589,
+            1614
+          ],
+          [
+            1684,
+            1722
+          ],
+          [
+            1734,
+            1762
+          ],
+          [
+            1786,
+            1812
+          ],
+          [
+            1842,
+            1861
+          ],
+          [
+            1888,
+            1913
+          ],
+          [
+            1917,
+            1920
+          ],
+          [
+            1944,
+            1947
+          ],
+          [
+            1957,
+            1973
+          ],
+          [
+            1997,
+            2002
+          ],
+          [
+            2025,
+            2029
+          ],
+          [
+            2039,
+            2044
+          ],
+          [
+            2049,
+            2069
+          ],
+          [
+            2071,
+            2084
+          ],
+          [
+            2090,
+            2111
+          ],
+          [
+            2115,
+            2121
+          ],
+          [
+            2169,
+            2185
+          ],
+          [
+            2197,
+            2201
+          ],
+          [
+            2213,
+            2239
+          ],
+          [
+            2251,
+            2255
+          ],
+          [
+            2266,
+            2291
+          ],
+          [
+            2317,
+            2359
+          ],
+          [
+            2371,
+            2388
+          ],
+          [
+            2397,
+            2433
+          ],
+          [
+            2445,
+            2463
+          ],
+          [
+            2476,
+            2492
+          ],
+          [
+            2503,
+            2518
+          ],
+          [
+            2528,
+            2773
+          ]
+        ]
+      }
+    },
+    "model_note": "Measurements are sampled FK and sole proxies, not whole-mesh collision tests.",
+    "face_center_outside_view": [
+      [
+        464,
+        478
+      ]
+    ]
+  }
+}

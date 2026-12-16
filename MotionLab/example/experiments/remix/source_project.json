@@ -1,0 +1,24 @@
+{
+  "title": "WAVEFILE / Sola",
+  "motion": "dance.vmd",
+  "audio": "wavefile_short.mp3",
+  "audio_at": 160,
+  "in": 790,
+  "out": 865,
+  "rate": 0.65,
+  "profile": {
+    "arm": 0.92,
+    "leg": 0.86
+  },
+  "edit": {
+    "bounce": 1,
+    "follow": 1.4,
+    "rotation_deg": {}
+  },
+  "show_title": false,
+  "delivery": {
+    "width": 1920,
+    "height": 1080,
+    "samples": 8
+  }
+}

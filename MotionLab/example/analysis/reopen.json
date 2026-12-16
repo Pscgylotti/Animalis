@@ -1,0 +1,17 @@
+{
+  "file": "WAVEFILE.blend",
+  "blender": "4.4.3",
+  "evaluated": 2862,
+  "bones": 64,
+  "checked_joints": 16,
+  "joint_max_error_mm": 0.004930460764187504,
+  "joint_worst_frame": 948,
+  "minimum_shoe_mesh_z_mm": [
+    1.1242,
+    0.7017
+  ],
+  "camera_bounds_diagonal_m": 13.316875956545724,
+  "audio_bytes": 2881538,
+  "markers": 31,
+  "ok": true
+}

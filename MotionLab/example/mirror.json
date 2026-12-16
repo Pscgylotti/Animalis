@@ -1,0 +1,10 @@
+{
+  "title": "WAVEFILE • mirrored VMD",
+  "motion": "mirror.vmd",
+  "show_title": false,
+  "delivery": {
+    "width": 1920,
+    "height": 1080,
+    "samples": 8
+  }
+}

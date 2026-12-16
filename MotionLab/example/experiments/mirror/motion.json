@@ -1,0 +1,192 @@
+{
+  "title": "WAVEFILE • mirrored VMD",
+  "version": 1,
+  "source_start": 0.0,
+  "source_end": 115.0,
+  "frames": 116,
+  "rate": 1.0,
+  "fps": 30,
+  "seconds": 3.8667,
+  "sound_packed": false,
+  "input": {
+    "source": "MotionLab",
+    "last_frame": 115,
+    "fps": 30,
+    "bones": 140,
+    "bone_keys": 4606,
+    "morphs": 31,
+    "morph_keys": 215,
+    "camera_keys": 0,
+    "ortho_frames": [],
+    "ik_switches": 0
+  },
+  "camera": null,
+  "tag_names": {
+    "air": "双脚离地",
+    "clasp": "双手靠拢",
+    "open": "展开双臂",
+    "reach": "双手上举",
+    "one": "单手上举",
+    "turn": "快速转身",
+    "wink": "眨单眼",
+    "closed": "闭眼",
+    "low": "降低重心"
+  },
+  "shot_count": 1,
+  "event_count": 7,
+  "events": [
+    {
+      "type": "open",
+      "label": "展开双臂",
+      "first": 1,
+      "last": 14,
+      "peak": 7,
+      "source": 6.0,
+      "time": 0.2
+    },
+    {
+      "type": "closed",
+      "label": "闭眼",
+      "first": 23,
+      "last": 33,
+      "peak": 25,
+      "source": 24.0,
+      "time": 0.8
+    },
+    {
+      "type": "air",
+      "label": "双脚离地",
+      "first": 44,
+      "last": 54,
+      "peak": 51,
+      "source": 50.0,
+      "time": 1.6667
+    },
+    {
+      "type": "wink",
+      "label": "眨单眼",
+      "first": 71,
+      "last": 87,
+      "peak": 74,
+      "source": 73.0,
+      "time": 2.4333
+    },
+    {
+      "type": "low",
+      "label": "降低重心",
+      "first": 77,
+      "last": 83,
+      "peak": 82,
+      "source": 81.0,
+      "time": 2.7
+    },
+    {
+      "type": "air",
+      "label": "双脚离地",
+      "first": 86,
+      "last": 97,
+      "peak": 93,
+      "source": 92.0,
+      "time": 3.0667
+    },
+    {
+      "type": "closed",
+      "label": "闭眼",
+      "first": 112,
+      "last": 116,
+      "peak": 113,
+      "source": 112.0,
+      "time": 3.7333
+    }
+  ],
+  "shots": [
+    {
+      "id": 1,
+      "first": 1,
+      "last": 116,
+      "peak": 51,
+      "source": 50.0,
+      "time": 1.6667,
+      "mean_joint_speed_m_s": 0.5481,
+      "tags": [
+        "展开双臂",
+        "闭眼",
+        "双脚离地",
+        "眨单眼",
+        "降低重心"
+      ]
+    }
+  ],
+  "qa": {
+    "finite": true,
+    "max_quaternion_norm_error": 5.960464477539062e-07,
+    "body_chains": 64,
+    "active_source_tracks_outside_adapter": [
+      "右袖",
+      "左袖"
+    ],
+    "feet": {
+      "L": {
+        "min_sole_mm": 1.447,
+        "penetration_frames": 0,
+        "near_ground_frames": 79,
+        "ankle_speed_m_s_including_pivots": {
+          "median": 0.0,
+          "p95": 0.5286,
+          "max": 0.5354
+        },
+        "planted_intervals": [
+          [
+            1,
+            5
+          ],
+          [
+            25,
+            28
+          ],
+          [
+            34,
+            42
+          ],
+          [
+            59,
+            83
+          ],
+          [
+            101,
+            116
+          ]
+        ]
+      },
+      "R": {
+        "min_sole_mm": 1.447,
+        "penetration_frames": 0,
+        "near_ground_frames": 81,
+        "ankle_speed_m_s_including_pivots": {
+          "median": 0.0,
+          "p95": 0.6859,
+          "max": 0.8491
+        },
+        "planted_intervals": [
+          [
+            7,
+            24
+          ],
+          [
+            39,
+            42
+          ],
+          [
+            59,
+            84
+          ],
+          [
+            102,
+            113
+          ]
+        ]
+      }
+    },
+    "model_note": "Measurements are sampled FK and sole proxies, not whole-mesh collision tests."
+  }
+}
