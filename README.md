@@ -36,9 +36,9 @@ python motion.py viewer runs/duo/Duo.glb runs/duo/player.html --report runs/duo 
 
 ## 运行
 
-[源码](MotionLab/) · [中文手册](MotionLab/README.md) · [Agent 操作指南](MotionLab/AGENTS.md) · [工程配置](MotionLab/example/project.json)
+[源码](MotionLab/) · [中文手册](MotionLab/README.md) · [Agent 操作指南](MotionLab/AGENTS.md) · [Agent Skills](skills/) · [工程配置](MotionLab/example/project.json)
 
-进入 `MotionLab` 目录，使用 Python 3.10 或更高版本。前两条查询命令只需 Python 标准库。后两条命令需要 Blender，找不到可执行文件时将环境变量 `BLENDER` 指向它。
+进入 `MotionLab` 目录（或在仓库根目录执行 `pip install -e .` 后直接使用 `animalis` 命令），需要 Python 3.10 或更高版本。前两条查询命令只需 Python 标准库。构建、校验与渲染支持 Blender 4.4 LTS 至 5.2 LTS，找不到可执行文件时将环境变量 `BLENDER` 指向它。
 
 ```sh
 cd MotionLab
@@ -46,9 +46,10 @@ python motion.py find turn
 python motion.py like 316
 python motion.py build example/remix.json --name Remix --out runs/remix --stills 12 55 94
 python motion.py verify runs/remix/Remix.blend --report runs/remix
+python motion.py check-review runs/remix/Remix.blend --report runs/remix
 ```
 
-在 Windows 上也可用 `py -3` 代替 `python`。在动作研究室跳到第 316 帧，点击「找相似姿势」即可对比第 1120 帧的合手动作。
+在 Windows 上也可用 `py -3` 代替 `python`。`check-review` 会自动检测多人碰撞、附件穿地/穿腿、脚部滑步、姿态跳变与相机出画，给每条问题附上结构化 `inspector` 遥测并渲染对应的 `finding_frames/*.png` 供 Agent 或人工复查。仓库根目录已提供标准 Agent Plugin 清单（`plugin.json`、`.agents/plugins/marketplace.json`、`.claude-plugin/`、`gemini-extension.json` 与 `skills/`）。在动作研究室跳到第 316 帧，点击「找相似姿势」即可对比第 1120 帧的合手动作。
 
 ## 素材说明
 

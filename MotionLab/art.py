@@ -4,6 +4,7 @@ import numpy as np
 from math import sin,cos,pi,tau,sqrt
 from mathutils import Vector as V,Quaternion as Q,Matrix
 from solver import SCALE,X,Z,FWD,clamp
+import blender_compat as compat
 
 def color(h):
     return tuple(((int(h[i:i+2],16)/255+.055)/1.055)**2.4 for i in (0,2,4))+(1.,)
@@ -17,8 +18,7 @@ def material(key):
     mat=bpy.data.materials.new(key.capitalize())
     mat.diffuse_color=color(p[0])
     mat['ml_colors']=','.join(p)
-    mat.use_nodes=True
-    nodes=mat.node_tree.nodes
+    nodes=compat.ensure_nodes(mat).nodes
     nodes.clear()
     def node(ty,x,y):
         n=nodes.new('ShaderNode'+ty);n.location=(x,y);return n

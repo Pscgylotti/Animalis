@@ -3,6 +3,7 @@ import sys,bpy, numpy as np
 from mathutils import Quaternion as Q,Vector as V
 from solver import SCALE,Z,X,SIDES,Pose,ID
 from art import obj
+import blender_compat as compat
 
 def armature(r,col,key='Sola'):
     sk=bpy.data.armatures.new(key+' · A pose')
@@ -19,7 +20,7 @@ def armature(r,col,key='Sola'):
     arm.show_in_front=False
     groups={k:sk.collections.new(k) for k in ['Torso','Arms','Hands','Legs','Face','Details']}
     for b in sk.bones:
-        b.select=False
+        if hasattr(b,'select'):b.select=False
         t=b.name.split('.')[0]
         section='Torso'
         if t in ('thigh','shin','boot'):section='Legs'
@@ -66,7 +67,7 @@ def curve(a,path,index,values,group,frames=None,constant=False):
         keep=np.ones(len(vs),bool)
         keep[1:-1]=(vs[:-2]!=vs[1:-1])|(vs[1:-1]!=vs[2:])
         vs=vs[keep]; frames=np.asarray(frames)[keep]
-    c=a.fcurves.new(path,index=index,action_group=group)
+    c=compat.new_fcurve(a,path,index,group)
     c.keyframe_points.add(len(vs))
     c.keyframe_points.foreach_set("co",np.column_stack((frames,vs)).astype('f').ravel())
     typ=bpy.types.Keyframe.bl_rna.properties["interpolation"].enum_items['CONSTANT' if constant else 'LINEAR'].value

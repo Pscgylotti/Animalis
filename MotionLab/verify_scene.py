@@ -9,6 +9,7 @@ import numpy as np
 from mathutils import Matrix, Vector
 
 from cast_config import reports, select
+import blender_compat as compat
 
 
 class ActorCheck:
@@ -168,7 +169,7 @@ def run(portable):
             raise ValueError("Wrong frame range or fps")
         result.update(markers=len(scene.timeline_markers), audio_bytes=0)
         if checks[0].meta["sound_packed"]:
-            strip = next(x for x in scene.sequence_editor.strips if x.type == "SOUND")
+            strip = next(x for x in compat.sequence_strips(scene.sequence_editor) if x.type == "SOUND")
             if not strip.sound.packed_file or strip.sound.packed_file.size < 1:
                 raise ValueError("Unpacked sound")
             result["audio_bytes"] = strip.sound.packed_file.size

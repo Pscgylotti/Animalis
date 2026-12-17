@@ -4,6 +4,7 @@ import numpy as np
 from art import *
 from dancer import star
 from bake import action,curve,multichannel
+import blender_compat as compat
 
 
 def signals(col,srcframes,bands,delay,rng):
@@ -105,8 +106,7 @@ def shadow(col,meshes):
 def sky(scene,col,rng):
     world=scene.world=bpy.data.worlds.new('Sea breeze')
     world.color=(.11,.61,.94)
-    world.use_nodes=True
-    t=world.node_tree;link=t.links.new
+    t=compat.ensure_nodes(world);link=t.links.new
     bg=t.nodes.get('Background')
     sky=t.nodes.new('ShaderNodeTexCoord');sky.location=(-1100,0)
     sep=t.nodes.new('ShaderNodeSeparateXYZ');sep.location=(-900,0)
