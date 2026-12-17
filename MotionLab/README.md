@@ -4,6 +4,20 @@
 
 第一个样片选用 2010 年 hino 的 [WAVEFILE 动作配布视频](https://www.nicovideo.jp/watch/sm13147122)。角色 Sola、服装、骨架和海上电台舞台由代码生成。沿用了发布的舞步与短版配乐，并改编了 [doramata 的运镜版本](https://www.nicovideo.jp/watch/sm19168559)。原视频和角色模型未打包。示例仅供非商业学习，署名及使用条件见 [credits.txt](credits.txt) 与文末。
 
+## 多角色与附件
+
+[角色、附件和 GLB 模型指南](CAST.md) 包含完整命令、参数、数据格式和插件开发步骤。内置 Sola 与 Kuri 支持独立体型、镜像、站位、VMD 和动作起点。兼容的 GLB 可以重新绑定并换装。示例使用骨盆尾巴和头部狐耳，结果保存为可编辑的 Blender Action。
+
+```powershell
+py -3 motion.py catalog
+py -3 motion.py validate example/duo.json
+py -3 motion.py build example/duo.json --out runs/duo --name Duo
+py -3 motion.py glb runs/duo/Duo.blend runs/duo/Duo.glb
+py -3 motion.py viewer runs/duo/Duo.glb runs/duo/player.html --report runs/duo --frame 35
+```
+
+打开 `runs/duo/player.html` 可旋转模型、逐帧选择、切换角色或显示附件，下载当前组合的 JSON。用 `example/reuse.json` 可体验复用带蒙皮的 Indigo GLB。
+
 ## 先试一个动作
 
 解压后进入含 `motion.py` 的目录。下面以 Windows PowerShell 为例。入口需要 Python 3.10 以上，仅使用标准库。其他系统或没有 Python 启动器时，将命令中的 `py -3` 换为 `python3` 或所用 Python 解释器的完整路径。
@@ -157,6 +171,9 @@ py -3 motion.py compare runs/glb
 | `solver.py` / `bake.py` | A 姿态骨架、腿部双骨 IK、鞋底约束、面部控制、骨骼局部坐标和 Action |
 | `art.py` / `dancer.py` | 几何放样、材质、人物、服装、蒙皮 |
 | `stage.py` / `titles.py` | 舞台、电平柱、片头图形 |
+| `cast_config.py` / `characters.py` / `skin_asset.py` | 角色配置、模型工厂和兼容的 GLB 网格 |
+| `mounts.py` / `tail.py` / `ears.py` | 挂点变换、骨链、蒙皮和附件动作 |
+| `viewer.py` / `viewer.html` / `player.js` | 打包可离线查看的 3D 动画与角色开关 |
 | `build.py` / `render.py` / `export_glb.py` | 组装工程、渲染、导出 |
 | `metrics.py` / `scan_glb.py` / `compare.py` | 轨迹、分类、镜头和跨速度对比 |
 | `check_blend.py` / `check_glb.py` | 在新的 Blender 进程中检查保存结果 |

@@ -1,0 +1,125 @@
+{
+  "version": 1,
+  "primary": "Kuri",
+  "frames": 150,
+  "space": "local metres, world = translate(x,y,0) @ rotate_z(yaw degrees) @ local",
+  "actors": [
+    {
+      "id": "Kuri",
+      "model": "kuri",
+      "profile": {
+        "arm": 0.88,
+        "leg": 0.79,
+        "headset": false
+      },
+      "attachments": [
+        {
+          "type": "tail",
+          "id": "Tail",
+          "parent": "pelvis",
+          "offset_m": [
+            0,
+            0.062,
+            0.043
+          ],
+          "pattern": "rings",
+          "segments": 8,
+          "length_m": 0.845,
+          "radius_m": 0.122,
+          "side": 1,
+          "follow": 0.94,
+          "mesh": "Kuri • Tail / rings",
+          "bones": [
+            "ATT.Tail.01",
+            "ATT.Tail.02",
+            "ATT.Tail.03",
+            "ATT.Tail.04",
+            "ATT.Tail.05",
+            "ATT.Tail.06",
+            "ATT.Tail.07",
+            "ATT.Tail.08"
+          ]
+        }
+      ],
+      "x": -0.98,
+      "y": 0,
+      "yaw": 16,
+      "mirror": true,
+      "edit": {},
+      "motion": "dance.vmd",
+      "source_offset": 0,
+      "object": "Kuri | motion",
+      "report": ".",
+      "body_joints": 64,
+      "joints": 72
+    },
+    {
+      "id": "Sola",
+      "model": "sola",
+      "profile": {
+        "arm": 1,
+        "leg": 1,
+        "headset": false
+      },
+      "attachments": [
+        {
+          "type": "tail",
+          "id": "Tail",
+          "parent": "pelvis",
+          "offset_m": [
+            0,
+            0.06,
+            0.043
+          ],
+          "pattern": "fox",
+          "segments": 8,
+          "length_m": 0.855,
+          "radius_m": 0.132,
+          "side": -1,
+          "follow": 1.05,
+          "mesh": "Sola • Tail / fox",
+          "bones": [
+            "ATT.Tail.01",
+            "ATT.Tail.02",
+            "ATT.Tail.03",
+            "ATT.Tail.04",
+            "ATT.Tail.05",
+            "ATT.Tail.06",
+            "ATT.Tail.07",
+            "ATT.Tail.08"
+          ]
+        },
+        {
+          "type": "ears",
+          "id": "Ears",
+          "parent": "head",
+          "offset_m": [
+            0,
+            0,
+            0
+          ],
+          "size": 1,
+          "spread_deg": 0,
+          "pattern": "fox",
+          "follow": 1.15,
+          "mesh": "Sola • Ears",
+          "bones": [
+            "ATT.Ears.L",
+            "ATT.Ears.R"
+          ]
+        }
+      ],
+      "x": 0.98,
+      "y": 0,
+      "yaw": -16,
+      "mirror": false,
+      "edit": {},
+      "motion": "dance.vmd",
+      "source_offset": 0,
+      "object": "Sola | motion",
+      "report": "actors/02",
+      "body_joints": 64,
+      "joints": 74
+    }
+  ]
+}

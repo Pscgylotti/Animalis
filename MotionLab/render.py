@@ -20,10 +20,13 @@ s.render.filepath=str(out)
 s.render.image_settings.file_format='FFMPEG'
 s.render.ffmpeg.format='MPEG4'
 s.render.ffmpeg.codec='H264'
-s.render.ffmpeg.audio_codec='AAC' if s.sequence_editor else 'NONE'
-s.render.ffmpeg.audio_bitrate=192
 s.render.ffmpeg.constant_rate_factor='HIGH'
 s.render.ffmpeg.ffmpeg_preset='GOOD'
+if s.sequence_editor and any(strip.type=='SOUND' for strip in s.sequence_editor.strips):
+    s.render.ffmpeg.audio_codec='AAC'
+    s.render.ffmpeg.audio_bitrate=192
+else:
+    s.render.ffmpeg.audio_codec='NONE'
 s.render.use_file_extension=True
 bpy.ops.render.render(animation=True)
 if not out.is_file() or out.stat().st_size<512:raise RuntimeError("Could not create the video")

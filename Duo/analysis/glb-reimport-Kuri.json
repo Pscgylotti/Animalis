@@ -1,0 +1,30 @@
+{
+  "file": "Kuri.glb",
+  "blender": "4.4.3",
+  "evaluated": 150,
+  "id": "Kuri",
+  "model": "kuri",
+  "bones": 72,
+  "checked_joints": 16,
+  "joint_checks": 2400,
+  "action_frames": [
+    0.0,
+    149.0
+  ],
+  "joint_max_error_mm": 0.002615397885469917,
+  "joint_median_error_mm": 0.00027046537827342854,
+  "joint_worst_frame": 132,
+  "worst_bone": "shin.L",
+  "root_matrix_max_error": 0.0,
+  "attachment_bones": 8,
+  "attachment_probe_checks": 3600,
+  "attachment_max_error_mm": 0.0075014878615472565,
+  "attachment_gap_mm": 0.002346826448751692,
+  "attachment_length_error_mm": 0.000725066511136907,
+  "ok": true,
+  "start_end_zero_based": [
+    0.0,
+    149.0
+  ],
+  "worst_blender_source_frame": 132
+}

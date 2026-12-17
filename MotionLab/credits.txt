@@ -1,4 +1,4 @@
-WAVEFILE   /   Sola
+WAVEFILE   /   Sola, Kuri & Indigo
 MMD motion study in Blender • 非商业动画学习示例
 
 Music — WAVEFILE (short), LamazeP / ラマーズP
@@ -15,11 +15,13 @@ MMD reference assets and notices — three.js r171 examples
 https://github.com/mrdoob/three.js/tree/r171/examples/models/mmd
 https://github.com/mrdoob/three.js/blob/r171/examples/webgl_loader_mmd_audio.html
 
-This project uses original Sola artwork, stage, rig and code.
+Sola and Kuri are original character designs. Indigo is an alternate look for Sola.
+The Animalis duo and model swap examples use only the dance, with a new fixed camera and no music.
+The supplied indigo-base.glb contains the rest model only, without any dance animation.
 No PMD or PMX character artwork is contained here. The motion and audio are third-party works.
 See the original notices in example/ before sharing or repurposing. No commercial use of the supplied dance or music without permission. Respect creators and other rightsholders. No adult use of these camera assets.
 
 动作、音乐、摄影机各有独立使用条件。此示例用作非商业学习。商业使用须先联系作者并取得许可。
 摄影机使用改编版，禁止用于成人内容。请保留署名。原舞者和音乐作者见上述链接。
-Blender 第 1 帧对应 VMD 第 0 帧。原始配乐从 VMD 第 160 帧进入。
+完整示例的 Blender 第 1 帧对应 VMD 第 0 帧。原始配乐从 VMD 第 160 帧进入。
 按小键盘 0 进入摄影机视图，空格播放。渲染画面以 EEVEE 为准。

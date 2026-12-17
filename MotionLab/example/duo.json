@@ -1,0 +1,76 @@
+{
+  "title": "Animalis / Kuri & Sola",
+  "motion": "dance.vmd",
+  "in": 645,
+  "out": 794,
+  "actors": [
+    {
+      "id": "Kuri",
+      "model": "kuri",
+      "x": -0.98,
+      "yaw": 16,
+      "mirror": true,
+      "profile": {
+        "leg": 0.79,
+        "arm": 0.88
+      },
+      "attachments": [
+        {
+          "type": "tail",
+          "pattern": "rings",
+          "parent": "pelvis",
+          "offset_m": [
+            0,
+            0.062,
+            0.043
+          ],
+          "length_m": 0.845,
+          "radius_m": 0.122,
+          "segments": 8,
+          "side": 1,
+          "follow": 0.94
+        }
+      ]
+    },
+    {
+      "id": "Sola",
+      "model": "sola",
+      "x": 0.98,
+      "yaw": -16,
+      "mirror": false,
+      "profile": {
+        "leg": 1,
+        "arm": 1,
+        "headset": false
+      },
+      "attachments": [
+        {
+          "type": "tail",
+          "pattern": "fox",
+          "parent": "pelvis",
+          "offset_m": [
+            0,
+            0.06,
+            0.043
+          ],
+          "length_m": 0.855,
+          "radius_m": 0.132,
+          "segments": 8,
+          "side": -1,
+          "follow": 1.05
+        },
+        {
+          "type": "ears",
+          "pattern": "fox",
+          "follow": 1.15
+        }
+      ]
+    }
+  ],
+  "stage": "studio",
+  "delivery": {
+    "width": 1280,
+    "height": 720,
+    "samples": 8
+  }
+}

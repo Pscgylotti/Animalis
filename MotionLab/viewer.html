@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Animalis · 角色预览</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--paper:#f5f5ef;--dark:#152d32;--muted:#526965;--green:#066858;--rule:#d9dfd7;--mint:#d0f2e3;--orange:#f66c45}
+body{margin:0;background:var(--paper);color:var(--dark);font:14px/1.48 Inter,"Segoe UI","Microsoft YaHei UI",sans-serif}
+body,button,select{font-variant-numeric:tabular-nums}button,input,select{font:inherit;color:inherit;cursor:pointer}
+button,select{background:white;border:1px solid var(--rule);border-radius:10px;padding:8px 14px;white-space:nowrap}
+button{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-weight:600;transition:background .15s}
+button:focus-visible,select:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+button:hover{background:#dff3eb}button[aria-pressed=true],.primary{color:white;background:var(--green);border-color:var(--green)}
+.primary:hover{background:#004639}button svg{height:19px;width:19px;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round;fill:none}
+h1,h2,h3,p{margin:0}small{font-size:12px;color:var(--muted)}.row{display:flex;align-items:center;gap:10px}.spread{justify-content:space-between}
+.wrap{max-width:1520px;width:94%;margin:0 auto}
+header{border-bottom:1px solid var(--rule)}header .wrap{height:76px}
+.logo{font-size:24px;letter-spacing:-1.1px;line-height:1;font-weight:750}
+.logo span{font-weight:600;font-size:14px;color:var(--muted);letter-spacing:0;border-left:1px solid #c4ccc4;padding:4px 0 4px 15px;margin-left:6px}
+.lead{margin:27px 0 18px}.lead h1{font-size:clamp(20px,2.1vw,32px);letter-spacing:-.7px;font-weight:650;overflow-wrap:anywhere}
+.lead .row{gap:14px}.lead small{font-family:Consolas,monospace;font-size:13px;white-space:nowrap}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 314px;gap:20px;align-items:start}
+.card{background:white;border:1px solid var(--rule);border-radius:20px;overflow:hidden}
+.stage{position:relative;height:clamp(410px,56vh,830px);background:linear-gradient(160deg,#eef9ec,#c7eee2 75%,#bfe9df)}
+canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}.view{position:absolute;right:16px;top:16px;gap:5px;background:#ffffffab;padding:4px;border-radius:13px}
+.view button{font-size:12px;padding:6px 13px;border:0;background:transparent}
+.view button[aria-pressed=true]{background:#193b3a;color:white}.view button:hover{box-shadow:inset 0 0 0 1px #558a83}
+.angle{position:absolute;left:18px;top:24px;font:12px Consolas,monospace;letter-spacing:.05em;color:#356962;pointer-events:none}
+#hint{position:absolute;bottom:15px;left:0;width:100%;font-size:12px;color:#416b63;pointer-events:none;text-align:center}
+#error{position:absolute;inset:25%;padding:12px;color:#892f29;background:#fff;border-radius:12px;height:max-content}
+.transport{padding:20px 22px 18px;gap:13px}.transport button{padding:7px;border:0}.transport #play{padding:11px;border-radius:50%}
+#scrub{min-width:36px;width:100%;flex:1;accent-color:var(--green)}.reading{font:13px Consolas,monospace;white-space:nowrap}.reading b{font-size:15px}
+#speed{padding:6px 7px;font-size:13px}.aside{padding:22px 21px 17px}.aside h2{font-size:18px}.aside h3{font-size:16px;overflow-wrap:anywhere}
+#solo{margin:16px 0 0;gap:5px;flex-wrap:wrap}#solo button{flex:1;font-size:13px;padding:7px 10px;white-space:normal;overflow-wrap:anywhere}
+.section{padding:19px 0 15px;border-bottom:1px solid var(--rule)}.section.off{display:none}
+.who{gap:8px;margin-bottom:9px}.who i{height:10px;width:10px;border-radius:50%;background:var(--dot)}
+.who small{margin-left:auto;white-space:nowrap}.part{display:flex;align-items:center;gap:11px;padding:9px 0;cursor:pointer}
+.part strong{font-weight:590;font-size:14px;display:block;overflow-wrap:anywhere}.part small{display:block;margin-top:2px}
+.part input{margin-left:auto;appearance:none;background:#dce1de;height:23px;width:40px;flex-shrink:0;border-radius:14px;position:relative;transition:background .15s}
+.part input:checked{background:var(--green)}.part input:before{content:'';position:absolute;background:white;box-shadow:0 1px 4px #0001;height:17px;width:17px;border-radius:50%;top:3px;left:3px;transition:transform .15s}
+.part input:checked:before{transform:translateX(17px)}
+#parts>div:last-child{border:0}.save{padding-top:4px}.save button{width:100%;height:43px}.save small{display:block;margin:10px 0 1px}
+footer{padding:20px 0;font-size:12px;color:var(--muted);line-height:1.9}footer a{color:var(--green);text-decoration:underline;text-underline-offset:2px}
+[hidden]{display:none!important}
+@media(max-width:950px){.grid{grid-template-columns:1fr;gap:14px}.stage{height:clamp(350px,53vw,540px)}#parts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0 28px}.section{border-bottom:0}#solo{max-width:460px}.aside{padding:17px 20px}.logo span{display:none}}
+@media(max-width:590px){header .wrap{height:58px}.logo{font-size:21px}.lead{margin:18px 0 11px}.lead .row,.lead small,.angle{display:none}.stage{height:clamp(292px,81vw,400px)}.view{top:10px;right:10px}.transport{padding:12px;gap:6px;flex-wrap:wrap}.transport #scrub{order:-1;flex:0 0 100%;margin:0 0 4px}.reading{margin-left:auto}.transport #play{padding:8px}#hint{bottom:9px;font-size:11px}.card{border-radius:15px}.aside{padding:16px}.section{padding:14px 0}.who{margin-bottom:5px}.lead h1{font-size:20px}.view button{padding:5px 9px}.save small{line-height:1.6}}
+</style>
+</head>
+<body>
+<header><div class="wrap row spread">
+ <div class="logo row"><svg viewBox="0 0 36 36" width="34" height="34" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#076958"/><path d="M6 24C6 19 10 12 13 9L17 14C24 7 29 8 31 6C31 21 27 29 17 29C11 29 9 27 6 24Z" fill="#fff4cc"/><path d="M14 16Q22 16 23 28Q14 32 6 24Z" fill="#ff794b"/><circle cx="12" cy="20" r="1.6" fill="#152d32"/></svg>Animalis<span>3D 角色预览</span></div>
+ <button id="reset"><svg viewBox="0 0 24 24"><path d="M4 11A8 8 0 1 1 6 17M4 5v6h6"/></svg>恢复初始设置</button>
+</div></header>
+<main class="wrap">
+ <div class="row spread lead"><h1 id="title"></h1><small id="info"></small></div>
+ <div class="grid">
+  <section class="card">
+   <div class="stage"><canvas id="scene" tabindex="0" aria-label="可旋转缩放的三维动画"></canvas>
+    <span id="angle" class="angle"></span><div class="row view" id="view"><button data-angle="0" aria-pressed="true">正面</button><button data-angle="90">侧面</button><button data-angle="180">背面</button></div>
+    <span id="hint">拖动旋转 · 滚轮缩放 · 方向键逐帧查看</span><p id="error" role="alert" hidden></p>
+   </div>
+   <div class="row transport">
+    <button id="back" aria-label="上一帧"><svg viewBox="0 0 24 24"><path d="M6 5v14M18 5l-9 7 9 7z"/></svg></button>
+    <button id="play" class="primary" aria-label="播放"><svg viewBox="0 0 24 24"><path id="icon" d="M6 4l13 8-13 8Z" style="fill:currentColor"/></svg></button>
+    <button id="next" aria-label="下一帧"><svg viewBox="0 0 24 24"><path d="M18 5v14M6 5l9 7-9 7z"/></svg></button>
+    <input id="scrub" type="range" min="1" aria-label="动作时间轴">
+    <span class="reading"><b id="at"></b> / <span id="total"></span> 帧</span>
+    <select id="speed" aria-label="播放速度"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1.0×</option><option value="1.5">1.5×</option><option value="2">2.0×</option></select>
+   </div>
+  </section>
+  <aside class="card aside">
+   <div class="row spread"><h2>角色与附件</h2><small id="count"></small></div>
+   <div class="row" id="solo" role="group" aria-label="选择角色"></div><div id="parts"></div>
+   <div class="save">
+    <button id="save" class="primary"><svg viewBox="0 0 24 24"><path d="M12 4v11m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下载当前配置</button>
+    <small>保留可见角色和已开启的附件。把 JSON 放回原配置目录，用 MotionLab 重新构建。</small>
+   </div>
+  </aside>
+ </div>
+ <footer id="credits"></footer>
+</main>
+<script id="payload" type="application/json">__PAYLOAD__</script>
+<script>
+/* PLAYER */
+</script>
+</body></html>

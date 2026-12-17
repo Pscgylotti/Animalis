@@ -2,6 +2,13 @@
 
 从 `motion.py --help` 与 `project.schema.json` 开始。命令都在本目录运行。Windows 示例用 `py -3`。Blender 的路径可以放进环境变量 `BLENDER`。`README.md` 提供中文说明和素材归属。
 
+## 选择角色并安装附件
+
+- 先用 `py -3 motion.py catalog` 列出模型与可用挂点。复制 [双人配置](example/duo.json) 或 [GLB 换装](example/reuse.json)，路径按配置所在目录解析。运行 `py -3 motion.py validate example/duo.json`。能否正确绑定需由 Blender 实际构建确认。
+- 用 `py -3 motion.py build example/duo.json --name Duo --out runs/duo --stills 1 35 52`。每轮使用独立目录。打开 `actors.json` 查看角色、骨架和报告位置。检索、比较、修改单个角色或提取动作时显式传 `--actor ID`，对比另一个角色时用 `--reference-actor ID`。
+- `glb runs/duo/Duo.blend runs/duo/Duo.glb` 导出合演，追加 `--actor Sola` 可单独导出居中角色，再追加 `--rest` 得到可复用的静止 GLB。用 `verify` 分别检查 .blend 与带动作的 .glb，报告目录均为 `--report runs/duo`。
+- `viewer runs/duo/Duo.glb runs/duo/player.html --report runs/duo --frame 35` 生成角色与附件开关。侧面和背面都检查一遍。查阅 [CAST.md](CAST.md) 了解绑定要求、插件入口和三角色回归测试。兼容骨架以外的 GLB 先做动作分析，避免承诺自动改绑。
+
 ## 读懂素材
 
 1. 对 VMD 使用 `py -3 motion.py inspect example/dance.vmd --tracks --frame 315`，确认源帧、命名、表情和 IK。已有 GLB 时用 `py -3 motion.py scan model.glb --list` 查看骨架和动作。其他骨架根据 `example/sola-map.json` 建立自己的映射，然后用 `scan model.glb --map my-map.json --out runs/reference`。

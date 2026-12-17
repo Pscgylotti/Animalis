@@ -52,9 +52,9 @@ def feet(r,arm,col):
         g.tube([(-.16,.51,1.354,.104),(-.11,.66,1.67,.092),(0,.65,2.235,.115),(.11,.476,1.75,.082)],
                'honey',boot,8,div=2)
         g.build('12 · High tops '+side,col,arm,.017)
-def make(r,arm,col,headset=True):
+def make(r,arm,col,headset=True,crest=True):
     face(r,arm,col)
-    hair(r,arm,col)
+    hair(r,arm,col,crest)
     if headset:accessory(r,arm,col)
     body(r,arm,col)
     feet(r,arm,col)
@@ -258,7 +258,7 @@ def face(r,arm,col):
     oval(.025,17.628,.024,.012,.051,'rouge','head')
     g.build('02 · Eyes, brows & vowels',col,arm,smooth=True)
 
-def hair(r,arm,col):
+def hair(r,arm,col,crest=True):
     o=Z*r.dz
     g=Geo(o)
     # Shaped bob with a cutout at the face.
@@ -303,7 +303,8 @@ def hair(r,arm,col):
         g.tube([(1.32*s,-.74,19.21,.23,.19),(1.43*s,-.92,18.17,.22,.21),
                 (1.48*s,-.81,17.4,.27,.17),(1.51*s,-.59,16.89,.21,.13),(1.71*s,-.47,16.57,.012,.012)],
                 'candy','lock.'+side,14,X,div=5)
-    g.tube([(-.4,0,20,.14,.15),(-.53,-.04,20.78,.14,.12),(-.99,-.07,21.06,.125,.074),
+    if crest:
+        g.tube([(-.4,0,20,.14,.15),(-.53,-.04,20.78,.14,.12),(-.99,-.07,21.06,.125,.074),
           (-1.37,-.08,20.957,.062,.047),(-1.51,-.06,20.78,.005,.005)],'flame','crest',12,(0,1,0),5)
     from mathutils.bvhtree import BVHTree
     tree=BVHTree.FromPolygons(g.verts,g.faces,all_triangles=False)

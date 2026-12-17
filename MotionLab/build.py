@@ -6,7 +6,7 @@ import numpy as np
 from mathutils import Quaternion as Q,Vector as V
 from vmd import Clip, sample_grid, mirror_actor
 from solver import Rig, Pose, camera_pose, SCALE, X,Z
-import art,stage,dancer,bake,titles
+import art,stage,bake,titles,cast_config,characters,studio_set
 
 def audio_envelope(path):
     """Optional FFmpeg; no need to install packages in Blender."""
@@ -35,11 +35,8 @@ def recipe(file,args):
     def asset(key):
         k=cfg.get(key)
         return (file.parent/k).resolve() if k else None
-    if not asset('motion'):raise ValueError('Missing motion file in recipe')
-    m=Clip(asset('motion'))
-    if cfg.get('mirror',False):mirror_actor(m)
-    if not m.bones:raise ValueError("Need a VMD with bone tracks")
-    if not any(b in m.bones for b in ['左腕','右腕','センター','上半身']):raise ValueError('No standard Japanese MMD body tracks found')
+    actors=cast_config.resolve(cfg,file.parent)
+    m=cast_config.read_body(asset('motion'))
     c=Clip(asset('camera')) if asset('camera') else None
     if c and not c.camera:raise ValueError("Camera has no keys")
     if c and c.ortho:raise ValueError('Orthographic VMD camera is not supported. Omit camera for full-body mode.')
@@ -59,7 +56,7 @@ def recipe(file,args):
         wav=None
     frames,rate=sample_grid(cfg,m.last,args.range)
     if rate!=1. or args.mute:wav=None
-    return cfg,m,c,wav,frames,rate
+    return cfg,m,c,wav,frames,rate,actors
 
 def add_audio(scene,wav,f0,n):
     if not wav or f0>n:return False
@@ -106,23 +103,6 @@ def camera(scene,col,c,rig,frames,poses,opening,study):
         titles.titlecam(col,cam,frames,lenses)
     return cam
 
-def make_actor(rig,arm,model,profile):
-    # Character-only overrides, so the stage keeps its own colors.
-    replacements=profile.get('palette',{})
-    old=dict(art.PAL)
-    try:
-        for name,colors in replacements.items():
-            if name not in art.PAL:raise ValueError('Unknown material: '+name)
-            if not isinstance(colors,list) or len(colors) not in (1,2):raise ValueError('Palette needs a list of one or two RGB colors')
-            rgb=[x.removeprefix('#') for x in colors]
-            if not all(len(x)==6 and all(c in 'abcdefABCDEF0123456789' for c in x) for x in rgb):
-                raise ValueError('Expected RRGGBB strings')
-            art.PAL[name]=tuple(rgb)
-        dancer.make(rig,arm,model,profile.get('headset',True))
-    finally:
-        art.PAL.update(old)
-        for key in replacements:art.MATS.pop(key,None)
-
 def scene_setup(cfg,opt):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     scene=bpy.context.scene; scene.name='WAVE | Stage'
@@ -148,43 +128,86 @@ def scene_setup(cfg,opt):
 
 def main(args):
     out=args.out.resolve();out.mkdir(parents=True,exist_ok=True)
-    cfg,m,c,wav,frames,rate=recipe(args.recipe.resolve(),args)
+    path=args.recipe.resolve()
+    cfg,m,c,wav,frames,rate,actors=recipe(path,args)
     src0=int(frames[0]);n=len(frames)
-    rig=Rig(cfg.get('profile'))
+    studio=cfg.get('stage','studio' if len(actors)>1 else 'island')=='studio'
     scene=scene_setup(cfg,args)
     scene.frame_start=1;scene.frame_end=n
     scene['source_start']=src0;scene['source_rate']=rate
     scene['reference']=cfg['title']
-    if cfg.get('motion')=='dance.vmd' or cfg.get('example_credit',False):
+    if 'actors' in cfg or 'model' in cfg:scene.name=cfg['title']
+    if cast_config.uses_example(path,cfg,actors):
         scene['motion_credit']='WAVEFILE / hino / sm13147122 — original choreography sm12016176 — non-commercial only'
-    elif cfg.get('credit'):scene['motion_credit']=str(cfg['credit'])
+    if cfg.get('credit'):
+        scene['motion_credit']=(scene.get('motion_credit','')+' '+str(cfg['credit'])).strip()
     delay=int(cfg.get("audio_at",0))
-    model=collection(scene,'01   SOLA • rig and wardrobe')
     cameras=collection(scene,'02   CAMERAS • show and study')
-    deck=collection(scene,'03   SET • radio island')
-    arm=bake.armature(rig,model)
-    make_actor(rig,arm,model,cfg.get('profile',{}))
-    t=time.time()
-    print(f"Solving {n} frames",flush=True)
-    poses=[Pose(rig,m,f,cfg.get('edit')) for f in frames]
-    print(f"Motion solved in {time.time()-t:.2f}s",flush=True)
-    bake.animate(arm,poses,cfg['title']+' | retarget')
-    cam=camera(scene,cameras,c,rig,frames,poses,cfg.get('show_title',False),args.study)
-    if not args.plain:
-        stage.make(scene,deck,model,frames,audio_envelope(wav),delay)
-    else:
-        scene.world=bpy.data.worlds.new('Plain');scene.world.color=(.25,.46,.58)
+    deck=collection(scene,'03   SET • '+('portrait studio' if studio else 'radio island'))
     has_audio=add_audio(scene,wav,delay+1-src0,n)
     cutframes=[0]
     if c:
         cutframes+=[k for prev,k in zip(c.camera.frames,c.camera.frames[1:]) if k-prev==1]
+    sources={((path.parent/cfg['motion']).resolve(),False):m}
+    groups=[]
+    roster=[]
+    for i,actor in enumerate(actors):
+        key=actor['id']
+        model=collection(scene,'01   '+key+' • rig and wardrobe')
+        groups.append(model)
+        source=(path.parent/actor['motion']).resolve()
+        mirrored=actor['mirror']
+        if (source,mirrored) not in sources:
+            clip=cast_config.read_body(source)
+            if mirrored:mirror_actor(clip)
+            sources[source,mirrored]=clip
+        clip=sources[source,mirrored]
+        offset=actor['source_offset']
+        grid=[f+offset for f in frames]
+        if grid[0]<0:raise ValueError('Negative source frame for '+key)
+        rig=Rig(actor['profile'])
+        arm=characters.body(rig,model,actor,path.parent)
+        t=time.time()
+        print(f"Solving {key} / {n} frames",flush=True)
+        poses=[Pose(rig,clip,f,actor['edit']) for f in grid]
+        bake.animate(arm,poses,key+' | '+cfg['title']+' | retarget')
+        parts=characters.attach(scene,arm,model,actor)
+        sub='.' if not i else 'actors/%02d'%(i+1)
+        record={**actor,'object':arm.name,'report':sub,'attachments':parts,
+                'body_joints':len(rig.head),'joints':len(arm.data.bones)}
+        roster.append(record)
+        print(f"{key}: {len(arm.data.bones)} joints in {time.time()-t:.2f}s",flush=True)
+        if not i:
+            camera_rig=rig
+            cam=camera(scene,cameras,c,rig,frames,poses,cfg.get('show_title',False),args.study)
+            if (studio or len(actors)>1) and (not c or args.study):
+                studio_set.portrait(scene,cameras,actors)
+        if not args.no_analysis:
+            import metrics
+            folder=out/sub
+            folder.mkdir(parents=True,exist_ok=True)
+            metrics.report(folder,clip,c,rig,grid,poses,cam,has_audio,
+                           [f+offset for f in cutframes],rate,scene,record,arm,camera_rig)
+            metrics.dump(folder/'source_project.json',cfg)
+        del poses
+    if args.plain:
+        scene.world=bpy.data.worlds.new('Plain');scene.world.color=(.25,.46,.58)
+    elif studio:
+        centres=[(r['x']/SCALE,r['y']/SCALE) for r in actors]
+        studio_set.decorate(scene,groups,deck,centres)
+    else:
+        stage.make(scene,deck,groups[0],frames,audio_envelope(wav),delay,groups[1:])
+    if not args.no_analysis:
+        metrics.dump(out/'actors.json',{'version':1,'primary':roster[0]['id'],'frames':n,
+            'space':'local metres, world = translate(x,y,0) @ rotate_z(yaw degrees) @ local',
+            'actors':roster})
     for i,f in enumerate(cutframes):
         if frames[0]<=f<=frames[-1]:
             scene.timeline_markers.new('S%02d'%(i+1),frame=1+math.ceil((f-src0)/rate))
     if has_audio and src0<=delay:scene.timeline_markers.new('Music',frame=delay+1-src0)
     ref=bpy.data.texts.new('CREDITS.txt')
     notes=Path(__file__).parent/'credits.txt'
-    if notes.exists():ref.write('MotionLab example credits / WAVEFILE\n'+notes.read_text(encoding='utf-8'))
+    if notes.exists() and (cfg.get('example_credit') or 'sm13147122' in scene.get('motion_credit','')):ref.write('MotionLab example credits / WAVEFILE\n'+notes.read_text(encoding='utf-8'))
     ref.write('\n'+cfg['title']+'\n'+json.dumps(cfg,ensure_ascii=False,indent=2)+'\n')
     for area in bpy.context.screen.areas:
         if area.type=='VIEW_3D':
@@ -202,11 +225,8 @@ def main(args):
     dest=out/(args.name+'.blend')
     bpy.ops.wm.save_as_mainfile(filepath=str(dest),compress=True,relative_remap=False)
     print(f"Saved {dest}",flush=True)
-    if not args.no_analysis:
-        import metrics
-        metrics.report(out,m,c,rig,frames,poses,cam,has_audio,cutframes,rate,scene)
-        metrics.dump(out/'source_project.json',cfg)
     if args.stills:
+        if not all(1<=k<=n for k in args.stills):raise ValueError('Still frame outside animation')
         scene.render.resolution_percentage=args.percent
         folder=out/'stills';folder.mkdir(exist_ok=True)
         for k in args.stills:

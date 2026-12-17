@@ -1,0 +1,228 @@
+{
+  "title": "Animalis / Kuri & Sola",
+  "version": 1,
+  "source_start": 645.0,
+  "source_end": 794.0,
+  "frames": 150,
+  "rate": 1.0,
+  "fps": 30,
+  "seconds": 5.0,
+  "sound_packed": false,
+  "input": {
+    "source": "初音ミク",
+    "last_frame": 2809,
+    "fps": 30,
+    "bones": 140,
+    "bone_keys": 14160,
+    "morphs": 31,
+    "morph_keys": 1279,
+    "camera_keys": 0,
+    "ortho_frames": [],
+    "ik_switches": 0
+  },
+  "camera": null,
+  "tag_names": {
+    "air": "双脚离地",
+    "clasp": "双手靠拢",
+    "open": "展开双臂",
+    "reach": "双手上举",
+    "one": "单手上举",
+    "turn": "快速转身",
+    "wink": "眨单眼",
+    "closed": "闭眼",
+    "low": "降低重心"
+  },
+  "shot_count": 1,
+  "event_count": 4,
+  "events": [
+    {
+      "type": "open",
+      "label": "展开双臂",
+      "first": 1,
+      "last": 21,
+      "peak": 6,
+      "source": 650.0,
+      "time": 0.1667
+    },
+    {
+      "type": "turn",
+      "label": "快速转身",
+      "first": 40,
+      "last": 67,
+      "peak": 52,
+      "source": 696.0,
+      "time": 1.7
+    },
+    {
+      "type": "closed",
+      "label": "闭眼",
+      "first": 86,
+      "last": 111,
+      "peak": 87,
+      "source": 731.0,
+      "time": 2.8667
+    },
+    {
+      "type": "open",
+      "label": "展开双臂",
+      "first": 144,
+      "last": 150,
+      "peak": 150,
+      "source": 794.0,
+      "time": 4.9667
+    }
+  ],
+  "shots": [
+    {
+      "id": 1,
+      "first": 1,
+      "last": 150,
+      "peak": 52,
+      "source": 696.0,
+      "time": 1.7,
+      "mean_joint_speed_m_s": 0.7227,
+      "tags": [
+        "展开双臂",
+        "快速转身",
+        "闭眼"
+      ]
+    }
+  ],
+  "qa": {
+    "finite": true,
+    "max_quaternion_norm_error": 4.76837158203125e-07,
+    "body_chains": 64,
+    "active_source_tracks_outside_adapter": [
+      "右袖",
+      "左袖"
+    ],
+    "feet": {
+      "L": {
+        "min_sole_mm": 1.448,
+        "penetration_frames": 0,
+        "near_ground_frames": 117,
+        "ankle_speed_m_s_including_pivots": {
+          "median": 0.0,
+          "p95": 1.2993,
+          "max": 2.3324
+        },
+        "planted_intervals": [
+          [
+            26,
+            31
+          ],
+          [
+            35,
+            39
+          ],
+          [
+            66,
+            69
+          ],
+          [
+            76,
+            116
+          ],
+          [
+            128,
+            134
+          ],
+          [
+            142,
+            148
+          ]
+        ]
+      },
+      "R": {
+        "min_sole_mm": 1.448,
+        "penetration_frames": 0,
+        "near_ground_frames": 120,
+        "ankle_speed_m_s_including_pivots": {
+          "median": 0.0,
+          "p95": 1.032,
+          "max": 1.2763
+        },
+        "planted_intervals": [
+          [
+            10,
+            18
+          ],
+          [
+            20,
+            28
+          ],
+          [
+            37,
+            41
+          ],
+          [
+            66,
+            69
+          ],
+          [
+            82,
+            106
+          ],
+          [
+            118,
+            126
+          ],
+          [
+            134,
+            140
+          ]
+        ]
+      }
+    },
+    "model_note": "Measurements are sampled FK and sole proxies, not whole-mesh collision tests."
+  },
+  "actor": {
+    "id": "Kuri",
+    "model": "kuri",
+    "profile": {
+      "arm": 0.88,
+      "leg": 0.79,
+      "headset": false
+    },
+    "attachments": [
+      {
+        "type": "tail",
+        "id": "Tail",
+        "parent": "pelvis",
+        "offset_m": [
+          0,
+          0.062,
+          0.043
+        ],
+        "pattern": "rings",
+        "segments": 8,
+        "length_m": 0.845,
+        "radius_m": 0.122,
+        "side": 1,
+        "follow": 0.94,
+        "mesh": "Kuri • Tail / rings",
+        "bones": [
+          "ATT.Tail.01",
+          "ATT.Tail.02",
+          "ATT.Tail.03",
+          "ATT.Tail.04",
+          "ATT.Tail.05",
+          "ATT.Tail.06",
+          "ATT.Tail.07",
+          "ATT.Tail.08"
+        ]
+      }
+    ],
+    "x": -0.98,
+    "y": 0,
+    "yaw": 16,
+    "mirror": true,
+    "edit": {},
+    "motion": "dance.vmd",
+    "source_offset": 0,
+    "object": "Kuri | motion",
+    "report": ".",
+    "body_joints": 64,
+    "joints": 72
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "title": "Animalis / model swap",
+  "motion": "dance.vmd",
+  "in": 645,
+  "out": 734,
+  "actors": [
+    {
+      "id": "Kuri",
+      "model": "kuri",
+      "x": -0.98,
+      "yaw": 16,
+      "mirror": true,
+      "profile": {
+        "leg": 0.79,
+        "arm": 0.88
+      },
+      "attachments": []
+    },
+    {
+      "id": "Indigo",
+      "model": "glb",
+      "asset": "indigo-base.glb",
+      "source_offset": 4,
+      "mirror": false,
+      "x": 0.98,
+      "yaw": -16,
+      "attachments": [
+        {
+          "type": "tail",
+          "id": "Brush",
+          "pattern": "rings",
+          "segments": 6,
+          "length_m": 0.8,
+          "side": -1
+        },
+        {
+          "type": "ears",
+          "pattern": "snow",
+          "size": 1.1
+        }
+      ]
+    }
+  ],
+  "stage": "studio",
+  "delivery": {
+    "width": 1280,
+    "height": 720,
+    "samples": 8
+  }
+}

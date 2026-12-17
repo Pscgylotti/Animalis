@@ -79,6 +79,13 @@ dialog label.inline{display:flex;flex-direction:row;gap:10px;align-items:center}
 @media(min-width:1600px){.wrap{max-width:1460px}}@media(max-width:1100px){.tiles{grid-template-columns:repeat(4,1fr)}.play .key{display:none}}
 @media(max-width:830px){.stage{grid-template-columns:1fr}.rig{height:315px}.tiles{grid-template-columns:repeat(3,1fr)}.logo small,.minor,.head small,.divider{display:none}.time{font-size:13px;margin-left:2px}.play{flex-wrap:wrap}.rig .hd{padding:9px 14px}.measures{padding:8px 0}header .wrap{height:56px}.head h1{font-size:22px}header{margin-bottom:14px}.timeline{padding:9px}.wrap{width:94%}.nav .row{gap:18px}.nav{gap:6px}.play button{padding:5px}.chip{padding:4px 8px}.play .row{gap:3px}}
 @media(max-width:550px){.tiles{grid-template-columns:1fr 1fr}.wrap{width:94%}.logo{font-size:17px;gap:4px}.logo svg{width:23px}header .row{gap:4px}header button,header .button{font-size:12px;padding:6px 8px}.head .tag{display:none}.timeline .key{display:none}.nav small{display:block;width:100%}.play .time .muted{display:none}.tile canvas{height:98px}.stage{gap:10px}.rig{min-height:228px;height:248px}.rigInner{min-height:130px}.hint{font-size:10px}#shot{font-size:11px}h3{font-size:13px}.measure strong{font-size:14px}}
+
+.castRow{margin:-3px 0 13px;gap:12px;flex-wrap:wrap}
+.castRow #castButtons{gap:6px;flex-wrap:wrap}
+.castRow button{font-size:13px;padding:5px 15px;max-width:100%;overflow-wrap:anywhere}
+.castRow button[aria-pressed=true]{color:#062f28;background:var(--mint);border-color:var(--mint);font-weight:650}
+.castRow #gear{margin-left:6px;color:#ffd17d;font-size:12px}
+#scope{font-size:13px;color:var(--mint)}
 </style></head>
 <body>
 <header><div class="wrap row spread">
@@ -87,6 +94,10 @@ dialog label.inline{display:flex;flex-direction:row;gap:10px;align-items:center}
 <button class="primary" id="export"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>导出片段<span class="minor">配置</span></button></div></div></header>
 <main class="wrap">
 <div class="head row spread"><div class="row"><h1 id="title"></h1><span class="tag mono">MMD / VMD</span></div><small id="meta"></small></div>
+<section class="row castRow" id="castRow" hidden>
+ <small>研究角色</small><div class="row" id="castButtons" role="group" aria-label="研究角色"></div>
+ <span id="gear"></span>
+</section>
 <section class="stage">
 <div class="panel" id="screen"><canvas id="alt"></canvas><video playsinline id="movie" preload="auto"></video><div id="studioMsg"></div></div>
 <div class="panel rig">
@@ -114,7 +125,7 @@ dialog label.inline{display:flex;flex-direction:row;gap:10px;align-items:center}
 </main>
 <dialog id="recipe"><div class="row spread"><h2>导出动作配置</h2><button class="close" id="close" aria-label="关闭">×</button></div>
 <p>按 Blender 帧号截取，导出时换算成 VMD 源帧。下载的 JSON 放在原配置所在目录（示例为 example）中，用 build 命令生成新工程。</p>
-<div class="row"><label>开始帧<input id="first" type="number" min="1"></label><label>结束帧<input id="last" type="number" min="1"></label></div>
+<p id="scope" hidden></p><div class="row"><label>开始帧<input id="first" type="number" min="1"></label><label>结束帧<input id="last" type="number" min="1"></label></div>
 <div class="row"><label>速度倍数<input id="speed" type="number" step=".05" min=".15" max="4" value="1"></label><label>发梢跟随幅度<input type="number" id="follow" value="1" min="0" max="3" step=".1"></label></div>
 <div class="row"><label>手臂长度系数<input id="arm" type="number" min=".8" max="1.2" step=".01" value="1"></label><label>腿长系数<input type="number" id="leg" min=".75" max="1.25" step=".01" value="1"></label></div>
 <label class="inline"><input type="checkbox" id="mirror">左右镜像动作</label>
@@ -125,7 +136,8 @@ dialog label.inline{display:flex;flex-direction:row;gap:10px;align-items:center}
 'use strict'
 
 const $=id=>document.getElementById(id)
-const data=JSON.parse($('data').textContent),{summary:m,curve:q}=data
+const data=JSON.parse($('data').textContent),studies=[data,...(data.others||[])]
+let {summary:m,curve:q}=data
 $('data').remove()
 const n=m.frames,fps=m.fps,video=$('movie'),sec=n/fps
 const clip=(x,a,b)=>Math.min(b,Math.max(a,x)),fi=x=>clip(Math.round(x),0,n-1)
@@ -142,9 +154,23 @@ const tagAt=i=>m.events.filter(e=>e.first<=i+1 && i+1<=e.last).map(e=>e.label)
 const current=()=>selected&&selected.first<=f+1&&f+1<=selected.last?selected:shotAt(f)
 $('title').textContent=m.title
 $('duration').textContent=clock(sec)
-$('meta').textContent=[n.toLocaleString()+' 帧',fps+' fps',m.shots.length+' 个镜头',m.events.length+' 段动作'].join('　·　')
+function showMeta(){
+ $('meta').textContent=[n.toLocaleString()+' 帧',fps+' fps',m.shots.length+' 个镜头',m.events.length+' 段动作'].join('　·　')
+ const actor=m.actor
+ if(!actor)return
+ $('castRow').hidden=studies.length===1&&!actor.attachments.length
+ const names=actor.attachments.map(p=>({tail:'尾巴',ears:'耳朵'}[p.type]||p.id)+' '+p.bones.length)
+ $('gear').textContent=actor.joints+' 根骨骼'+(names.length?'　·　'+names.join('　/　'):'')
+ for(const btn of $('castButtons').children)btn.setAttribute('aria-pressed',String(btn.textContent===actor.id))
+}
 $('frame').max=n
-$('credits').innerHTML='空格键播放或暂停，方向键逐帧查看，Home 回到开头。动作标签由关节位置和速度阈值估算，片段可重叠。<br>WAVEFILE 示例仅供非商业学习　·　音乐 <a href="https://piapro.jp/t/T2Ol" target="_blank" rel="noopener">ラマーズP</a>　·　舞蹈 <a href="https://www.nicovideo.jp/watch/sm12016176" target="_blank" rel="noopener">かんな＠むーみん</a>　·　动作 <a href="https://www.nicovideo.jp/watch/sm13147122" target="_blank" rel="noopener">hino</a>　·　镜头 <a href="https://www.nicovideo.jp/watch/sm19168559" target="_blank" rel="noopener">doramata</a> / Takahiro 改编　·　原创角色 Sola'
+$('credits').innerHTML='空格键播放或暂停，方向键逐帧查看，Home 回到开头。动作标签由关节位置和速度阈值估算，片段可重叠。'
+if(!m.study_only&&(data.recipe.example_credit||/(^|[\\/])dance\.vmd$/i.test(data.recipe.motion))){
+ $('credits').innerHTML+='<br>WAVEFILE 示例仅供非商业学习　·　舞蹈 <a href="https://www.nicovideo.jp/watch/sm12016176" target="_blank" rel="noopener">かんな＠むーみん</a>　·　动作 <a href="https://www.nicovideo.jp/watch/sm13147122" target="_blank" rel="noopener">hino</a>'
+ if(m.sound_packed)$('credits').innerHTML+='　·　音乐 <a href="https://piapro.jp/t/T2Ol" target="_blank" rel="noopener">ラマーズP</a>'
+ if(m.camera)$('credits').innerHTML+='　·　镜头 <a href="https://www.nicovideo.jp/watch/sm19168559" target="_blank" rel="noopener">doramata</a> / Takahiro 改编'
+ $('credits').append('　·　角色 '+studies.map(x=>x.summary.actor?.id||'Sola').join(' / '))
+}else if(!m.study_only&&data.recipe.credit)$('credits').append('　·　'+data.recipe.credit)
 function surface(el){
  const {width:w,height:h}=el.getBoundingClientRect(),ratio=Math.min(2,window.devicePixelRatio||1)
  const a=Math.max(1,Math.round(w*ratio)),b=Math.max(1,Math.round(h*ratio))
@@ -200,6 +226,15 @@ function rig(canvas,i,angle,pitch,mini=false){
    c.globalAlpha=1
  }
  const thick=Math.max(1.7,scale*33),joint=Math.max(1.8,scale*38)
+ for(const part of q.attachments||[]){
+   const v=part.endpoints_mm[i]
+   for(let j=0;j<part.bones.length;j++){
+      const a=get(v,j*2),b=get(v,j*2+1)
+      line(a,b,'#ffc064',Math.max(1,thick*.78))
+      dot(a,joint*.68,'#ffe8a6')
+      dot(b,joint*.68,'#ffe8a6')
+   }
+ }
  line(points[5],points[9],'#8597ab',thick)
  line(points[13],points[17],'#8597ab',thick)
  const order=points.map((_,j)=>j).sort((a,b)=>points[b][2]-points[a][2])
@@ -490,12 +525,33 @@ function populate(next){
 }
 $('more').onclick=more
 for(let b of $('tabs').children)b.onclick=()=>populate(b.dataset.mode)
+for(const study of studies){
+ const actor=study.summary.actor
+ if(!actor)continue
+ const button=elt('button','',actor.id)
+ button.onclick=()=>{
+    if(study.summary===m)return
+    m=study.summary
+    q=study.curve
+    vectors=null
+    filter=''
+    selected=null
+    setLoop(false)
+    showMeta()
+    populate(mode)
+    paint(f)
+    plot()
+ }
+ $('castButtons').append(button)
+}
+showMeta()
 const recipe=data.recipe
 function fields(){
  const a=+$('first').value,b=+$('last').value,r=+$('speed').value,follow=+$('follow').value
  const arm=+$('arm').value,leg=+$('leg').value
  const ok=arm>=.8&&arm<=1.2&&leg>=.75&&leg<=1.25&&Number.isInteger(a)&&Number.isInteger(b)&&a>=1&&a<=b&&b<=n&&r>=.15&&r<=4&&follow>=0&&follow<=3&&$('follow').value!==''
- const start=Math.round(src(a-1)),end=Math.round(src(b-1)),count=1+Math.floor((end-start)/r+1e-8)
+ const offset=m.actor?.source_offset??0
+ const start=Math.round(src(a-1)-offset),end=Math.round(src(b-1)-offset),count=1+Math.floor((end-start)/r+1e-8)
  $('download').disabled=!ok||count>36001
  $('note').textContent=!ok?'请填写有效帧区间和参数。':count>36001?'片段过长，请缩短区间。':
   '源帧 '+start+'–'+end+'，输出 '+count+' 帧，约 '+(count/fps).toFixed(2)+' 秒。'+(r!==1?'变速片段将静音。':'配乐可用 --audio-from 载入。')
@@ -519,19 +575,30 @@ $('export').onclick=()=>{
  pause();const segment=current()
  $('first').max=$('last').max=n
  $('first').value=segment.first;$('last').value=segment.last
- $('speed').value=m.rate;$('follow').value=recipe.edit?.follow??1
+ const subject=m.actor||recipe
+ $('scope').hidden=!recipe.actors
+ if(recipe.actors)$('scope').textContent='动作区间和速度对全部角色生效。体型、跟随和镜像只修改 '+subject.id+'。'
+ $('speed').value=m.rate;$('follow').value=subject.edit?.follow??1
  $('fixed').checked=!recipe.camera;$('fixed').disabled=!recipe.camera
- $('arm').value=recipe.profile?.arm??1;$('leg').value=recipe.profile?.leg??1
- $('mirror').checked=!!recipe.mirror;fields();$('recipe').showModal()
+ $('arm').value=subject.profile?.arm??1;$('leg').value=subject.profile?.leg??1
+ $('arm').disabled=$('leg').disabled=subject.model==='glb'
+ if(subject.model==='glb'){
+    $('scope').hidden=false
+    $('scope').textContent=(recipe.actors?'动作区间和速度对全部角色生效。镜像只修改 '+subject.id+'。':'')+'GLB 角色的体型由静止骨架决定。'
+ }
+ $('mirror').checked=!!subject.mirror;fields();$('recipe').showModal()
 }
 for(let input of $('recipe').querySelectorAll('input'))input.oninput=fields
 $('close').onclick=()=>$('recipe').close()
 $('download').onclick=()=>{
  const {start,end,r,follow,arm,leg}=fields()
  if($('download').disabled)return
- const result={...recipe,in:start,out:end,rate:r,profile:{...recipe.profile,arm,leg},edit:{...recipe.edit,follow},show_title:false}
- if($('mirror').checked)result.mirror=true
- else delete result.mirror
+ const result={...JSON.parse(JSON.stringify(recipe)),in:start,out:end,rate:r,show_title:false}
+ const subject=result.actors?.find(a=>a.id===m.actor.id)??result
+ if(m.actor?.model!=='glb')subject.profile={...subject.profile,arm,leg}
+ subject.edit={...subject.edit,follow}
+ if($('mirror').checked)subject.mirror=true
+ else delete subject.mirror
  if($('fixed').checked)delete result.camera
  const a=elt('a')
  const blob=new Blob([JSON.stringify(result,null,2)+'\n'],{type:'application/json'})

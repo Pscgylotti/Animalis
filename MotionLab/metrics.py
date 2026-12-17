@@ -86,7 +86,34 @@ def index_spans(f,cutframes,p,speed,air,spread,lift,turn,wink,smile,baseline):
     taglist={k:t for k,t,*_ in signals}
     return events,shots,taglist
 
-def report(out,m,c,rig,frames,poses,cam,has_audio,cutframes,rate,scene):
+def attachment_tracks(out,record,arm,scene):
+    """Export probes at both ends of each joint, plus a local X offset for twist checks."""
+    labels=[k for part in record['attachments'] for k in part['bones']]
+    if not labels:return []
+    bones=[arm.data.bones[k] for k in labels]
+    rest=np.asarray([[b.head_local,b.tail_local,b.head_local+b.matrix_local.to_quaternion()@X*.05]
+                     for b in bones],dtype='f')
+    samples=[]
+    for f in range(1,scene.frame_end+1):
+        scene.frame_set(f)
+        samples.append([[pb.head.copy(),pb.tail.copy(),pb.head+pb.matrix.to_quaternion()@X*.05]
+                        for pb in (arm.pose.bones[k] for k in labels)])
+    samples=np.asarray(samples,dtype='f')
+    if not np.isfinite(samples).all():raise ValueError("Nonfinite attachment pose")
+    np.savez_compressed(out/'attachments.npz',bones=labels,parents=[b.parent.name for b in bones],
+                        rest_m=rest,probes_m=samples)
+    parts=[]
+    start=0
+    for part in record['attachments']:
+        count=len(part['bones'])
+        points=samples[:,start:start+count,:2,:]
+        parts.append(dict(id=part['id'],type=part['type'],bones=part['bones'],
+                          endpoints_mm=np.rint(points*1000).astype(int).reshape(len(samples),-1).tolist()))
+        start+=count
+    scene.frame_set(1)
+    return parts
+
+def report(out,m,c,rig,frames,poses,cam,has_audio,cutframes,rate,scene,record,arm,camera_rig):
     n=len(poses)
     f=np.array(frames)
     # Metric space from the same FK transforms used to bake. A separate reopen
@@ -143,8 +170,9 @@ def report(out,m,c,rig,frames,poses,cam,has_audio,cutframes,rate,scene):
     if c and scene.camera==cam:
         uv=[]
         for i,pose in enumerate(poses):
-            cen,rot,a=camera_pose(c,f[i],rig)
+            cen,rot,a=camera_pose(c,f[i]-record['source_offset'],camera_rig)
             eye=pose.p['head']+pose.g['head']@(Z*1.255)
+            eye=(arm.matrix_world@(eye*SCALE))/SCALE
             v=rot.inverted()@(eye-cen)
             h=-2*v.z*math.tan(math.radians(.5*a))
             uv.append([.5+v.x/(h*16/9),.5-v.y/h])
@@ -153,6 +181,7 @@ def report(out,m,c,rig,frames,poses,cam,has_audio,cutframes,rate,scene):
             frames=n,rate=rate,fps=FPS,seconds=round(n/FPS,4),sound_packed=bool(has_audio),
             input=m.summary(),camera=c.summary() if c else None,tag_names=taglist,
             shot_count=len(shots),event_count=len(events),events=events,shots=shots,qa=qa)
+    stats['actor']=record
     dump(out/'motion.json',stats)
     dump(out/'skeleton.json',{'metres_per_unit':SCALE,'up':'+Z','forward':'-Y',
         'bones':[dict(name=b,parent=rig.parent[b],head_m=list(rig.head[b]*SCALE),tail_m=list(rig.tail[b]*SCALE),
@@ -161,6 +190,7 @@ def report(out,m,c,rig,frames,poses,cam,has_audio,cutframes,rate,scene):
     tracks=np.stack((data['Lz']*1000,data['Rz']*1000,data['Lon'],data['Ron'],speed*100,spread*1000,
                      turn,smile*100,mouth*100,np.degrees(yaw),lift[:,0]*1000,lift[:,1]*1000),axis=1)
     dump(out/'study.json',dict(keys=NAMES,parents=PARENTS,tracks=TRACKS,
+          attachments=attachment_tracks(out,record,arm,scene),
           signal=np.rint(tracks).astype(int).tolist(),finger_curl=[finger_flex(x) for x in poses],xyz_mm=np.rint(p*1000).astype(int).reshape(n,-1).tolist()),False)
     print('Analysis:',len(events),'event spans,',len(shots),'shots. Saved motion.json, study.json and curves.npz.',flush=True)
 

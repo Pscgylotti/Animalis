@@ -62,11 +62,11 @@ def signals(col,srcframes,bands,delay,rng):
         g.box(p+Z*(height/2-8),(rng.uniform(2,4),6,height),rng.choice(['80dfea','7bd6e8','b2f4ec']),rot=Q(Z,-a))
     g.build('Seaside',col,smooth=False)
 
-def make(scene,col,model_col,srcframes,bands,delay):
+def make(scene,col,model_col,srcframes,bands,delay,others=()):
     rng=random.Random(21)
     sky(scene,col,rng)
     deck(col)
-    shadow(col,list(model_col.objects))
+    shadow(col,[o for group in (model_col,*others) for o in group.objects])
     signals(col,srcframes,bands,delay,rng)
 
 def shadow(col,meshes):

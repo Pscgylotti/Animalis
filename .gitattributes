@@ -1,5 +1,10 @@
 # Preserve the original distribution bytes for MotionLab/SHA256SUMS.txt.
-MotionLab/** -text
+MotionLab/** -text whitespace=cr-at-eol
+Duo/** -text
+Duo/analysis/** linguist-generated=true
+Duo/README.md text eol=lf
+Duo/SHA256SUMS.txt text eol=lf
+Duo/*.html binary linguist-generated=true
 *.blend binary
 *.glb binary
 *.vmd binary

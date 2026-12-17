@@ -1,0 +1,63 @@
+{
+  "file": "Animalis-Duo.blend",
+  "blender": "4.4.3",
+  "evaluated": 150,
+  "markers": 0,
+  "audio_bytes": 0,
+  "camera_bounds_diagonal_m": 0.0,
+  "actors": [
+    {
+      "id": "Kuri",
+      "model": "kuri",
+      "bones": 72,
+      "checked_joints": 16,
+      "joint_checks": 2400,
+      "action_frames": [
+        1.0,
+        150.0
+      ],
+      "joint_max_error_mm": 0.001327876578492773,
+      "joint_median_error_mm": 0.00013328003749250113,
+      "joint_worst_frame": 54,
+      "worst_bone": "shin.L",
+      "root_matrix_max_error": 8.940696716308594e-08,
+      "attachment_bones": 8,
+      "attachment_probe_checks": 3600,
+      "attachment_max_error_mm": 0.0003816559456248789,
+      "attachment_gap_mm": 0.0002421152116249788,
+      "attachment_length_error_mm": 0.0007833606764234835,
+      "ok": true,
+      "minimum_shoe_mesh_z_mm": [
+        0.7018,
+        1.4478
+      ]
+    },
+    {
+      "id": "Sola",
+      "model": "sola",
+      "bones": 74,
+      "checked_joints": 16,
+      "joint_checks": 2400,
+      "action_frames": [
+        1.0,
+        150.0
+      ],
+      "joint_max_error_mm": 0.001598336225834138,
+      "joint_median_error_mm": 0.00013657139822709083,
+      "joint_worst_frame": 43,
+      "worst_bone": "boot.L",
+      "root_matrix_max_error": 8.940696716308594e-08,
+      "attachment_bones": 10,
+      "attachment_probe_checks": 4500,
+      "attachment_max_error_mm": 0.0003998401124775034,
+      "attachment_gap_mm": 0.00036286698764222624,
+      "attachment_length_error_mm": 0.0007782839344799841,
+      "ok": true,
+      "minimum_shoe_mesh_z_mm": [
+        1.4477,
+        0.7017
+      ]
+    }
+  ],
+  "ok": true
+}

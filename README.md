@@ -2,9 +2,28 @@
 
 在 Blender 里用 JSON 和 Python 制作、分析与复用 3D 角色动画。第一个示例用 [hino 发布的 WAVEFILE 舞步](https://www.nicovideo.jp/watch/sm13147122)，在原创角色 Sola 和海上电台舞台上重建了短版舞蹈。
 
-![WAVEFILE 的 Blender 片头、手势近景、舞步和收尾动作](WAVEFILE-preview.jpg)
+## 新示例 · Kuri 和 Sola
 
-## 先看效果
+[![Kuri 的环纹尾巴与 Sola 的赤狐尾巴和狐耳](Duo/cover.jpg)](Duo/)
+
+[下载离线 3D 预览](https://github.com/Pscgylotti/Animalis/raw/refs/heads/main/Duo/Animalis-3D.html) · [观看 5 秒合演](https://github.com/Pscgylotti/Animalis/raw/refs/heads/main/Duo/Animalis-Duo.mp4) · [下载 Blender 工程](https://github.com/Pscgylotti/Animalis/raw/refs/heads/main/Duo/Animalis-Duo.blend) · [下载双人 GLB](https://github.com/Pscgylotti/Animalis/raw/refs/heads/main/Duo/Animalis-Duo.glb) · [角色与插件指南](MotionLab/CAST.md)
+
+把 HTML 下载到电脑后用支持 WebGL 2 的浏览器打开。选择 Sola，切到背面，试着关掉狐耳或尾巴。可下载当前角色组合的 JSON，放回 `MotionLab/example/` 用 Blender 重建。也可[打开动作研究页](https://github.com/Pscgylotti/Animalis/raw/refs/heads/main/Duo/Animalis-Review.html)，在同一帧切换两人的骨骼和动作索引。
+
+内置 Sola、小熊猫 Kuri，以及兼容 MotionLab 双足骨架的 GLB 模型入口。每个角色可以指定自己的体型、站位、VMD、时间偏移、镜像和附件。[模型换装示例](MotionLab/example/reuse.json) 从单独的 GLB 载入 Indigo，再装上六节环纹尾巴和白色狐耳。[单人文件与校验报告](Duo/) 也可独立下载。
+
+```sh
+cd MotionLab
+python motion.py catalog
+python motion.py validate example/duo.json
+python motion.py build example/duo.json --name Duo --out runs/duo
+python motion.py glb runs/duo/Duo.blend runs/duo/Duo.glb
+python motion.py viewer runs/duo/Duo.glb runs/duo/player.html --report runs/duo --frame 35
+```
+
+## WAVEFILE 完整单人示例
+
+![WAVEFILE 的 Blender 片头、手势近景、舞步和收尾动作](WAVEFILE-preview.jpg)
 
 | 文件 | 用途 |
 | --- | --- |
@@ -13,7 +32,7 @@
 | [离线动作研究室](https://github.com/Pscgylotti/Animalis/raw/refs/heads/main/动作研究室.html) | 下载 HTML 后用浏览器打开，内嵌预览视频，可旋转骨架、逐帧对照、查找相似姿势和导出片段配置 |
 | [Blender 工程](https://github.com/Pscgylotti/Animalis/raw/refs/heads/main/WAVEFILE.blend) | 含绑定、舞台、镜头、关键帧和内嵌音乐，已在 Blender 4.4.3 验证 |
 | [带动画的 GLB](https://github.com/Pscgylotti/Animalis/raw/refs/heads/main/Sola-WAVEFILE.glb) | 独立舞者，64 根骨骼，使用简化材质 |
-| [MotionLab 源码包](https://github.com/Pscgylotti/Animalis/raw/refs/heads/main/MotionLab.zip) | 仅下载框架、VMD、分析数据和示例，约 3.5 MB |
+| [MotionLab 源码包](https://github.com/Pscgylotti/Animalis/raw/refs/heads/main/MotionLab.zip) | 仅下载框架、VMD、分析数据和示例，含可复用的 Indigo 静止 GLB |
 
 ## 运行
 

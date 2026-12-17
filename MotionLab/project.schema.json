@@ -69,6 +69,86 @@
       "description": "只用于示例 WAVEFILE 的片头，其他作品请关闭"
     },
     "profile": {
+      "$ref": "#/$defs/profile"
+    },
+    "edit": {
+      "$ref": "#/$defs/edit"
+    },
+    "delivery": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "width": {
+          "type": "integer",
+          "minimum": 16,
+          "maximum": 16384,
+          "default": 1920
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 9,
+          "maximum": 16384,
+          "default": 1080
+        },
+        "samples": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4096,
+          "default": 8
+        }
+      }
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-zA-Z][a-zA-Z0-9_-]{0,23}$"
+    },
+    "model": {
+      "type": "string",
+      "enum": [
+        "sola",
+        "kuri",
+        "glb"
+      ],
+      "default": "sola"
+    },
+    "attachments": {
+      "type": "array",
+      "maxItems": 8,
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/$defs/tail"
+          },
+          {
+            "$ref": "#/$defs/ears"
+          }
+        ]
+      }
+    },
+    "stage": {
+      "type": "string",
+      "enum": [
+        "island",
+        "studio"
+      ],
+      "description": "未指定时，多人项目使用 studio，单人沿用 island。"
+    },
+    "actors": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 8,
+      "items": {
+        "$ref": "#/$defs/actor"
+      }
+    },
+    "asset": {
+      "type": "string",
+      "minLength": 1,
+      "description": "已绑定的兼容双足模型，单骨架 GLB。仅在 model 为 glb 时可用。"
+    }
+  },
+  "$defs": {
+    "profile": {
       "type": "object",
       "additionalProperties": false,
       "properties": {
@@ -132,29 +212,336 @@
         }
       }
     },
-    "delivery": {
+    "tail": {
       "type": "object",
       "additionalProperties": false,
+      "required": [
+        "type"
+      ],
       "properties": {
-        "width": {
-          "type": "integer",
-          "minimum": 16,
-          "maximum": 16384,
-          "default": 1920
+        "type": {
+          "type": "string",
+          "enum": [
+            "tail"
+          ],
+          "default": "tail"
         },
-        "height": {
-          "type": "integer",
-          "minimum": 9,
-          "maximum": 16384,
-          "default": 1080
+        "id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z][a-zA-Z0-9_-]{0,23}$",
+          "default": "Tail"
         },
-        "samples": {
+        "parent": {
+          "type": "string",
+          "enum": [
+            "pelvis"
+          ],
+          "default": "pelvis"
+        },
+        "offset_m": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "number",
+            "minimum": -1,
+            "maximum": 1
+          },
+          "default": [
+            0,
+            0.06,
+            0.04
+          ]
+        },
+        "pattern": {
+          "type": "string",
+          "enum": [
+            "fox",
+            "rings"
+          ],
+          "default": "fox"
+        },
+        "segments": {
           "type": "integer",
-          "minimum": 1,
-          "maximum": 4096,
+          "minimum": 4,
+          "maximum": 16,
           "default": 8
+        },
+        "length_m": {
+          "type": "number",
+          "minimum": 0.12,
+          "maximum": 1.4,
+          "default": 0.84
+        },
+        "radius_m": {
+          "type": "number",
+          "minimum": 0.008,
+          "maximum": 0.28,
+          "default": 0.13
+        },
+        "side": {
+          "type": "integer",
+          "enum": [
+            -1,
+            1
+          ],
+          "default": 1
+        },
+        "follow": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 3,
+          "default": 1
+        }
+      }
+    },
+    "ears": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "ears"
+          ],
+          "default": "ears"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z][a-zA-Z0-9_-]{0,23}$",
+          "default": "Ears"
+        },
+        "parent": {
+          "type": "string",
+          "enum": [
+            "head"
+          ],
+          "default": "head"
+        },
+        "offset_m": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "number",
+            "minimum": -1,
+            "maximum": 1
+          },
+          "default": [
+            0,
+            0,
+            0
+          ]
+        },
+        "size": {
+          "type": "number",
+          "minimum": 0.6,
+          "maximum": 1.5,
+          "default": 1
+        },
+        "spread_deg": {
+          "type": "number",
+          "minimum": -15,
+          "maximum": 30,
+          "default": 0
+        },
+        "pattern": {
+          "type": "string",
+          "enum": [
+            "fox",
+            "snow",
+            "night"
+          ],
+          "default": "fox"
+        },
+        "follow": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 3,
+          "default": 1
+        }
+      }
+    },
+    "actor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "model"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z][a-zA-Z0-9_-]{0,23}$"
+        },
+        "model": {
+          "type": "string",
+          "enum": [
+            "sola",
+            "kuri",
+            "glb"
+          ],
+          "default": "sola"
+        },
+        "mirror": {
+          "type": "boolean",
+          "default": false
+        },
+        "profile": {
+          "$ref": "#/$defs/profile"
+        },
+        "edit": {
+          "$ref": "#/$defs/edit"
+        },
+        "attachments": {
+          "type": "array",
+          "maxItems": 8,
+          "items": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/tail"
+              },
+              {
+                "$ref": "#/$defs/ears"
+              }
+            ]
+          }
+        },
+        "x": {
+          "type": "number",
+          "minimum": -50,
+          "maximum": 50
+        },
+        "y": {
+          "type": "number",
+          "minimum": -50,
+          "maximum": 50,
+          "default": 0
+        },
+        "yaw": {
+          "type": "number",
+          "minimum": -360,
+          "maximum": 360,
+          "default": 0
+        },
+        "motion": {
+          "type": "string",
+          "minLength": 1,
+          "description": "必填。VMD 2 角色动作，相对当前项目 JSON"
+        },
+        "source_offset": {
+          "type": "integer",
+          "minimum": -1000000,
+          "maximum": 1000000,
+          "default": 0
+        },
+        "asset": {
+          "type": "string",
+          "minLength": 1,
+          "description": "已绑定的兼容双足模型，单骨架 GLB。仅在 model 为 glb 时可用。"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "model"
+            ],
+            "properties": {
+              "model": {
+                "const": "glb"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "asset"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "asset"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  },
+  "if": {
+    "required": [
+      "actors"
+    ]
+  },
+  "then": {
+    "not": {
+      "anyOf": [
+        {
+          "required": [
+            "id"
+          ]
+        },
+        {
+          "required": [
+            "model"
+          ]
+        },
+        {
+          "required": [
+            "mirror"
+          ]
+        },
+        {
+          "required": [
+            "profile"
+          ]
+        },
+        {
+          "required": [
+            "edit"
+          ]
+        },
+        {
+          "required": [
+            "attachments"
+          ]
+        },
+        {
+          "required": [
+            "asset"
+          ]
+        }
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "required": [
+          "model"
+        ],
+        "properties": {
+          "model": {
+            "const": "glb"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "asset"
+        ]
+      },
+      "else": {
+        "not": {
+          "required": [
+            "asset"
+          ]
         }
       }
     }
-  }
+  ]
 }

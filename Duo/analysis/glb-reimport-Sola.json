@@ -1,0 +1,30 @@
+{
+  "file": "Sola.glb",
+  "blender": "4.4.3",
+  "evaluated": 150,
+  "id": "Sola",
+  "model": "sola",
+  "bones": 74,
+  "checked_joints": 16,
+  "joint_checks": 2400,
+  "action_frames": [
+    0.0,
+    149.0
+  ],
+  "joint_max_error_mm": 0.003335331273913293,
+  "joint_median_error_mm": 0.00025310051070843683,
+  "joint_worst_frame": 133,
+  "worst_bone": "shin.R",
+  "root_matrix_max_error": 0.0,
+  "attachment_bones": 10,
+  "attachment_probe_checks": 4500,
+  "attachment_max_error_mm": 0.006851488452621862,
+  "attachment_gap_mm": 0.0023580616773783594,
+  "attachment_length_error_mm": 0.0007364943403337376,
+  "ok": true,
+  "start_end_zero_based": [
+    0.0,
+    149.0
+  ],
+  "worst_blender_source_frame": 133
+}

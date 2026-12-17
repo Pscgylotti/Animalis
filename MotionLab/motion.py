@@ -2,6 +2,7 @@
 from __future__ import annotations
 import sys,argparse,json,subprocess,os,shutil,math,hashlib,base64
 from pathlib import Path
+import cast_config as cast
 from vmd import Clip, sample_grid, mirror_actor, write_dance
 ROOT=Path(__file__).resolve().parent
 PROJECT=ROOT/'example'/'project.json'
@@ -72,7 +73,7 @@ def init(a):
     output({'file':str(a.output),'recipe':cfg})
 
 def find(a):
-    d=data(a.report/'motion.json')
+    d=data(cast.report_path(a.report,a.actor)/'motion.json')
     hits=[e for e in d['events'] if (a.query.casefold() in (e['type']+' '+e['label']).casefold())
           and e['last']-e['first']+1>=a.min_frames]
     output({'hits':len(hits),'frames':'Blender, 1-based, inclusive','matches':hits[:a.limit]})
@@ -80,8 +81,9 @@ def find(a):
 def like(a):
     """Pose distance in the horizontal pelvis basis. One match per separated time window."""
     if a.limit<1 or a.gap<1:raise ValueError('Use a positive --gap and --limit')
-    d=data(a.report/'study.json')
-    m=data(a.report/'motion.json')
+    report=cast.report_path(a.report,a.actor)
+    d=data(report/'study.json')
+    m=data(report/'motion.json')
     src=d['xyz_mm'];signal=d['signal'];n=len(src)
     if not 1<=a.frame<=n:raise ValueError('Frame outside clip')
     bones=[3,4,6,7,8,10,11,12,14,15,16,18,19,20]
@@ -130,44 +132,57 @@ def scan(a):
 
 def compare(a):
     from compare import compare as align_clips
-    output(align_clips(a.reference,a.candidate,a.ref_range,a.range,a.mirror,a.samples,a.window,a.full))
+    output(align_clips(cast.report_path(a.reference,a.reference_actor),cast.report_path(a.candidate,a.actor),a.ref_range,a.range,a.mirror,a.samples,a.window,a.full))
 
 def cut(a):
     """Build another project description, preserving references relative to the new location."""
     if a.output.suffix.lower()!='.json':raise ValueError('Expected .json output')
     if a.output.exists():raise FileExistsError(a.output)
     d=data(a.recipe)
-    for k in ('motion','camera','audio'):
-        if d.get(k):
-            asset=(a.recipe.resolve().parent/d[k]).resolve()
-            try:d[k]=Path(os.path.relpath(asset,a.output.resolve().parent)).as_posix()
-            except ValueError:d[k]=str(asset)
+    actors=cast.resolve(d)
+    for item in [d,*d.get('actors',[])]:
+        for k in ('motion','camera','audio','asset'):
+            if item.get(k):
+                asset=(a.recipe.resolve().parent/item[k]).resolve()
+                try:item[k]=Path(os.path.relpath(asset,a.output.resolve().parent)).as_posix()
+                except ValueError:item[k]=str(asset)
     if a.output.resolve()==a.recipe.resolve():raise ValueError('Please choose a new file')
     d.update({'in':a.first,'out':a.last,'rate':a.rate,'show_title':False})
     sample_grid(d,a.last)
     if a.front:d.pop('camera',None)
-    if a.mirror:d['mirror']=True
-    if a.arm is not None:d.setdefault('profile',{})['arm']=a.arm
-    if a.leg is not None:d.setdefault('profile',{})['leg']=a.leg
-    if a.follow is not None:d.setdefault('edit',{})['follow']=a.follow
-    if a.bounce is not None:d.setdefault('edit',{})['bounce']=a.bounce
+    tuning=a.mirror or any(k is not None for k in (a.arm,a.leg,a.follow,a.bounce))
+    if len(actors)>1 and tuning and not a.actor:
+        raise ValueError("Use --actor ID to edit one performer in a multi-actor cut")
+    idx=actors.index(cast.select(actors,a.actor))
+    item=d['actors'][idx] if 'actors' in d else d
+    if a.mirror:item['mirror']=True
+    for k in ('arm','leg','follow','bounce'):
+        if getattr(a,k) is not None:
+            item.setdefault('profile' if k in ('arm','leg') else 'edit',{})[k]=getattr(a,k)
+    cast.resolve(d,a.output.resolve().parent)
     a.output.parent.mkdir(parents=True,exist_ok=True)
-    if not .8<=d.get('profile',{}).get('arm',1)<=1.2 or not .75<=d.get('profile',{}).get('leg',1)<=1.25:
-        raise ValueError('Expected --arm .8..1.2, --leg .75..1.25')
     with a.output.open('x',encoding='utf8') as stream:json.dump(d,stream,ensure_ascii=False,indent=2)
     output(dict(file=str(a.output),recipe=d))
 
 def extract(a):
     d=data(a.recipe)
-    c=Clip(a.recipe.resolve().parent/d['motion'])
-    mirror=bool(d.get('mirror')) or a.mirror
+    actors=cast.resolve(d)
+    if len(actors)>1 and not a.actor:
+        raise ValueError('Use --actor ID for a multi-actor project')
+    subject=cast.select(actors,a.actor)
+    parent=a.recipe.resolve().parent
+    c=cast.read_body(parent/subject['motion'])
+    mirror=subject['mirror'] or a.mirror
     if mirror:mirror_actor(c)
-    frames,rate=sample_grid(d,c.last)
+    last=c.last if d['motion']==subject['motion'] else cast.read_body(parent/d['motion']).last
+    frames,rate=sample_grid(d,last)
+    frames=[f+subject['source_offset'] for f in frames]
     res=write_dance(c,frames,a.output)
-    res.update(mirror=mirror,rate=rate,space='character VMD before Blender rig corrections',fps=30)
+    res.update(actor=subject['id'],mirror=mirror,rate=rate,space='character VMD before Blender rig corrections',fps=30)
     output(res)
 
 def build(a):
+    cast.resolve(data(a.recipe),a.recipe.resolve().parent)
     if a.audio and a.audio_from:raise ValueError('Use either --audio or --audio-from')
     if a.stills and not 1<=a.percent<=100:raise ValueError('Use --percent 1..100 for stills')
     params=[a.recipe,'--out',a.out,'--name',a.name]
@@ -187,14 +202,29 @@ def verify(a):
     elif ext=='.blend':run_blender('check_blend.py',[a.report,'--every',a.every],a.file)
     else:raise ValueError('Expected .blend or .glb')
 
-def make_review(report,dest,video,embed=False,announce=True):
+def viewer(a):
+    import viewer as player
+    output(player.make(a.file,a.output,a.report,a.frame))
+
+def glb(a):
+    params=[a.output]
+    if a.actor:params+=['--actor',a.actor]
+    if a.rest:params.append('--rest')
+    run_blender('export_glb.py',params,a.file)
+
+def make_review(report,dest,video,embed=False,announce=True,actor=None):
     recipe=report/'source_project.json'
     if embed:
         path=Path(video)
         if path.suffix.lower()!='.mp4':raise ValueError('Embedding requires an .mp4 file')
         video='data:video/mp4;base64,'+base64.b64encode(path.read_bytes()).decode('ascii')
-    context={'summary':data(report/'motion.json'),'curve':data(report/'study.json'),'video':video,
-             'recipe':data(recipe if recipe.is_file() else PROJECT)}
+    rows=cast.reports(report)
+    first=cast.select(rows,actor)
+    def study(row):
+        folder=report/row['report']
+        return {'summary':data(folder/'motion.json'),'curve':data(folder/'study.json')}
+    context={**study(first),'video':video,'recipe':data(recipe if recipe.is_file() else PROJECT),
+             'others':[study(row) for row in rows if row!=first]}
     string=json.dumps(context,ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c')
     page=read(ROOT/'studio.html').replace('__STUDY__',string)
     dest.parent.mkdir(parents=True,exist_ok=True)
@@ -207,7 +237,12 @@ def parser():
     def cmd(name,fn,help):
         a=sub.add_parser(name,help=help)
         a.set_defaults(run=fn)
+        if name in ('find','like','compare','extract','glb','cut','review'):
+            a.add_argument('--actor',help='Actor id for this operation. For compare, select the candidate actor.')
         return a
+    cmd('catalog',lambda x:output(cast.catalog()),'List available models, mount points and attachment parameters.')
+    a=cmd('validate',lambda x:output(cast.validate(x.recipe)),'Preflight a JSON project, motion tracks and camera without launching Blender.')
+    a.add_argument('recipe',type=Path)
     a=cmd('inspect',inspect,'Read VMD v2 or camera JSON. --frame uses VMD numbering.')
     a.add_argument('file',type=Path,nargs='?',default=PROJECT.parent/'dance.vmd')
     a.add_argument('--frame',type=float)
@@ -235,6 +270,7 @@ def parser():
     a=cmd('compare',compare,'Align two analysis directories and compare body directions. All ranges in Blender frame indices.')
     a.add_argument('candidate',type=Path)
     a.add_argument('--reference',type=Path,default=REPORT)
+    a.add_argument('--reference-actor')
     a.add_argument('--ref-range',type=int,nargs=2)
     a.add_argument('--range',type=int,nargs=2)
     a.add_argument('--mirror',action='store_true',help='Unmirror the candidate before comparison')
@@ -264,12 +300,16 @@ def parser():
     a.add_argument('file',type=Path)
     a.add_argument('--report',type=Path,default=REPORT)
     a.add_argument('--every',type=int,default=1)
-    a=cmd('review',lambda x:make_review(x.report,x.output,x.movie,x.embed),'Create a local interactive study.')
+    a=cmd('review',lambda x:make_review(x.report,x.output,x.movie,x.embed,actor=x.actor),'Create a local interactive study.')
     a.add_argument('output',type=Path);a.add_argument('--movie',default='WAVEFILE.mp4')
     a.add_argument('--embed',action='store_true',help='Embed --movie MP4 in the page instead of using an HTML-relative URL')
     a.add_argument('--report',type=Path,default=REPORT)
-    a=cmd('glb',lambda x:run_blender('export_glb.py',[x.output],x.file),'Export the animated dancer with simplified materials.')
+    a=cmd('glb',glb,'Export all actors or one centred --actor, with simplified materials.')
     a.add_argument('file',type=Path);a.add_argument('output',type=Path)
+    a.add_argument('--rest',action='store_true',help='Export one centred 64-joint rest model without its action or attachments')
+    a=cmd('viewer',viewer,'Pack a MotionLab GLB with actor switches and an offline 3D player.')
+    a.add_argument('file',type=Path);a.add_argument('output',type=Path)
+    a.add_argument('--report',type=Path,required=True);a.add_argument('--frame',type=int,default=1)
     a=cmd('render',lambda x:run_blender('render.py',[x.output,'--percent',x.percent]+(['--range',*x.range] if x.range else []),x.file),'Render H.264 with Blender. --range uses Blender frame indices.')
     a.add_argument('file',type=Path);a.add_argument('output',type=Path)
     a.add_argument('--percent',type=int,choices=[25,50,75,100],default=100)

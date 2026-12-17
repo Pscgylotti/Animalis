@@ -4,9 +4,9 @@ from mathutils import Quaternion as Q,Vector as V
 from solver import SCALE,Z,X,SIDES,Pose,ID
 from art import obj
 
-def armature(r,col):
-    sk=bpy.data.armatures.new('Sola · A pose')
-    arm=obj('Sola | motion',sk,col)
+def armature(r,col,key='Sola'):
+    sk=bpy.data.armatures.new(key+' · A pose')
+    arm=obj(key+' | motion',sk,col)
     bpy.context.view_layer.objects.active=arm
     arm.select_set(True)
     bpy.ops.object.mode_set(mode='EDIT')

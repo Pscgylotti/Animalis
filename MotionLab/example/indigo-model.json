@@ -1,0 +1,68 @@
+{
+  "title": "Animalis / Indigo model",
+  "motion": "dance.vmd",
+  "in": 0,
+  "out": 1,
+  "rate": 1,
+  "profile": {
+    "arm": 0.94,
+    "leg": 0.92,
+    "headset": false,
+    "palette": {
+      "flame": [
+        "#8874ed",
+        "#4d389f"
+      ],
+      "rose": [
+        "#5c489c",
+        "#332454"
+      ],
+      "candy": [
+        "#6555d5",
+        "#3a277b"
+      ],
+      "rubine": [
+        "#493586",
+        "#28184c"
+      ],
+      "iris": [
+        "#ffb451",
+        "#cf3c31"
+      ],
+      "teal": [
+        "#ff8066",
+        "#ea4141"
+      ],
+      "cyan": [
+        "#ffe196",
+        "#ffa03a"
+      ],
+      "marine": [
+        "#ce4970",
+        "#773b66"
+      ],
+      "night": [
+        "#382750",
+        "#20183e"
+      ],
+      "ivory": [
+        "#fff4ef",
+        "#f5a4b8"
+      ]
+    }
+  },
+  "show_title": false,
+  "delivery": {
+    "width": 1920,
+    "height": 1080,
+    "samples": 8
+  },
+  "id": "Indigo",
+  "model": "sola",
+  "attachments": [
+    {
+      "type": "ears",
+      "pattern": "snow"
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "file": "Animalis-Duo.glb",
+  "blender": "4.4.3",
+  "evaluated": 150,
+  "actors": [
+    {
+      "id": "Kuri",
+      "model": "kuri",
+      "bones": 72,
+      "checked_joints": 16,
+      "joint_checks": 2400,
+      "action_frames": [
+        0.0,
+        149.0
+      ],
+      "joint_max_error_mm": 0.0027360171355160735,
+      "joint_median_error_mm": 0.00033219898953449657,
+      "joint_worst_frame": 133,
+      "worst_bone": "shin.L",
+      "root_matrix_max_error": 8.940696716308594e-08,
+      "attachment_bones": 8,
+      "attachment_probe_checks": 3600,
+      "attachment_max_error_mm": 0.007033131034631763,
+      "attachment_gap_mm": 0.002189203223253126,
+      "attachment_length_error_mm": 0.0007430886181797325,
+      "ok": true,
+      "start_end_zero_based": [
+        0.0,
+        149.0
+      ],
+      "worst_blender_source_frame": 133
+    },
+    {
+      "id": "Sola",
+      "model": "sola",
+      "bones": 74,
+      "checked_joints": 16,
+      "joint_checks": 2400,
+      "action_frames": [
+        0.0,
+        149.0
+      ],
+      "joint_max_error_mm": 0.0035057020463803764,
+      "joint_median_error_mm": 0.00025876693407911447,
+      "joint_worst_frame": 133,
+      "worst_bone": "shin.R",
+      "root_matrix_max_error": 8.940696716308594e-08,
+      "attachment_bones": 10,
+      "attachment_probe_checks": 4500,
+      "attachment_max_error_mm": 0.006685558375557655,
+      "attachment_gap_mm": 0.0021258061528357276,
+      "attachment_length_error_mm": 0.0007346204098784836,
+      "ok": true,
+      "start_end_zero_based": [
+        0.0,
+        149.0
+      ],
+      "worst_blender_source_frame": 133
+    }
+  ],
+  "ok": true
+}

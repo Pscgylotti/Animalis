@@ -1,0 +1,54 @@
+{
+  "title": "Animalis / Tail study",
+  "motion": "dance.vmd",
+  "in": 645,
+  "out": 668,
+  "actors": [
+    {
+      "id": "Kuri",
+      "model": "kuri",
+      "x": -0.98,
+      "yaw": 16,
+      "mirror": true,
+      "profile": {
+        "leg": 0.79,
+        "arm": 0.88
+      },
+      "attachments": []
+    },
+    {
+      "id": "Sola",
+      "model": "sola",
+      "x": 0.98,
+      "yaw": -16,
+      "mirror": false,
+      "profile": {
+        "leg": 1,
+        "arm": 1
+      },
+      "attachments": [
+        {
+          "type": "tail",
+          "pattern": "rings",
+          "parent": "pelvis",
+          "offset_m": [
+            0,
+            0.06,
+            0.043
+          ],
+          "length_m": 0.855,
+          "radius_m": 0.132,
+          "segments": 6,
+          "side": -1,
+          "follow": 1.05
+        }
+      ]
+    }
+  ],
+  "stage": "studio",
+  "delivery": {
+    "width": 1280,
+    "height": 720,
+    "samples": 8
+  }
+}
