@@ -1,0 +1,14 @@
+{
+  "name": "animalis",
+  "owner": {
+    "name": "Animalis Contributors",
+    "url": "https://github.com/Pscgylotti/Animalis"
+  },
+  "plugins": [
+    {
+      "name": "animalis",
+      "source": "./",
+      "description": "Declarative 3D character animation, multi-actor casting, procedural attachments, and deterministic check-review for AI agents."
+    }
+  ]
+}

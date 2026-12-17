@@ -1,0 +1,65 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "animalis-motionlab"
+version = "0.2.0"
+description = "Deterministic 3D character animation, casting, and motion-analysis framework for AI agents and Blender."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+keywords = [
+    "3d-animation",
+    "ai-agents",
+    "agent-skills",
+    "blender",
+    "glb",
+    "gltf",
+    "mmd",
+    "motion",
+    "vmd",
+]
+
+[project.urls]
+Homepage = "https://github.com/Pscgylotti/Animalis"
+Repository = "https://github.com/Pscgylotti/Animalis"
+
+[project.scripts]
+animalis = "animalis_cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "MotionLab"}
+py-modules = [
+    "animalis_cli",
+    "art",
+    "bake",
+    "blender_compat",
+    "build",
+    "cast_config",
+    "characters",
+    "check_blend",
+    "check_glb",
+    "check_review",
+    "compare",
+    "dancer",
+    "ears",
+    "export_glb",
+    "kuri",
+    "metrics",
+    "motion",
+    "mounts",
+    "palettes",
+    "render",
+    "review_core",
+    "scan_glb",
+    "skin_asset",
+    "solver",
+    "stage",
+    "studio_set",
+    "tail",
+    "titles",
+    "verify_scene",
+    "viewer",
+    "vmd",
+]

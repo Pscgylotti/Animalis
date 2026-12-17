@@ -29,6 +29,13 @@ def exercise(temp):
     run("cut",645,664,temp/"clip.json","--recipe",EX/"duo.json")
     run("build",temp/"clip.json","--out",a,"--name","Duo","--mute")
     run("verify",a/"Duo.blend","--report",a)
+    run("check-review",a/"Duo.blend","--report",a,"--out",a,"--percent",25,"--max-frames",2)
+    review_report = read(a/"check-review.json")
+    assert review_report["camera_checked"] and review_report["ok"]
+    for rel in review_report["rendered_frames"].values():
+        assert (a/rel).is_file()
+    run("render",a/"Duo.blend",a/"short.mp4","--percent",25,"--range",1,2)
+    assert (a/"short.mp4").is_file() and (a/"short.mp4").stat().st_size > 512
     run("glb",a/"Duo.blend",a/"pair.glb")
     run("verify",a/"pair.glb","--report",a)
     check = read(a/"glb-reimport.json")

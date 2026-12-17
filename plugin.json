@@ -1,0 +1,12 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "animalis",
+  "description": "Animalis · MotionLab — declarative 3D character animation, multi-actor casting, procedural attachments, deterministic Blender builds, and automated check-review for AI agents.",
+  "version": "0.2.0",
+  "author": {
+    "name": "Animalis Contributors",
+    "url": "https://github.com/Pscgylotti/Animalis"
+  },
+  "homepage": "https://github.com/Pscgylotti/Animalis",
+  "repository": "https://github.com/Pscgylotti/Animalis"
+}

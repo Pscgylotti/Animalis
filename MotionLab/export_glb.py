@@ -2,6 +2,8 @@
 from pathlib import Path
 import sys,bpy,json,struct
 import argparse
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+import blender_compat as compat
 parser=argparse.ArgumentParser()
 parser.add_argument('output',type=Path)
 parser.add_argument('--actor')
@@ -59,8 +61,7 @@ for o in [child for arm in arms for child in arm.children]:
     mats.update(o.data.materials)
 for m in mats:
     if not m:continue
-    m.use_nodes=True
-    n=m.node_tree.nodes
+    n=compat.ensure_nodes(m).nodes
     n.clear()
     outnode=n.new('ShaderNodeOutputMaterial')
     shader=n.new('ShaderNodeBsdfPrincipled')

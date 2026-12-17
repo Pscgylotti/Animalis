@@ -1,0 +1,7 @@
+{
+  "name": "animalis",
+  "description": "Animalis · MotionLab — declarative 3D character animation, casting, and deterministic Blender rendering for AI agents.",
+  "version": "0.2.0",
+  "repository": "https://github.com/Pscgylotti/Animalis",
+  "skills": "./skills"
+}

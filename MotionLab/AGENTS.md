@@ -7,6 +7,7 @@
 - 先用 `py -3 motion.py catalog` 列出模型与可用挂点。复制 [双人配置](example/duo.json) 或 [GLB 换装](example/reuse.json)，路径按配置所在目录解析。运行 `py -3 motion.py validate example/duo.json`。能否正确绑定需由 Blender 实际构建确认。
 - 用 `py -3 motion.py build example/duo.json --name Duo --out runs/duo --stills 1 35 52`。每轮使用独立目录。打开 `actors.json` 查看角色、骨架和报告位置。检索、比较、修改单个角色或提取动作时显式传 `--actor ID`，对比另一个角色时用 `--reference-actor ID`。
 - `glb runs/duo/Duo.blend runs/duo/Duo.glb` 导出合演，追加 `--actor Sola` 可单独导出居中角色，再追加 `--rest` 得到可复用的静止 GLB。用 `verify` 分别检查 .blend 与带动作的 .glb，报告目录均为 `--report runs/duo`。
+- `check-review runs/duo/Duo.blend --report runs/duo --percent 50` 自动检测角色碰撞、附件穿地/穿腿、脚部滑步、姿态跳变与镜头出画，将 `inspector` 遥测写入 `check-review.json` 并为每个问题时间点导出 1 张纯净 `finding_frames/frame_XXXX.png`。不传 `.blend` 时可直接做纯 Python 几何检查。
 - `viewer runs/duo/Duo.glb runs/duo/player.html --report runs/duo --frame 35` 生成角色与附件开关。侧面和背面都检查一遍。查阅 [CAST.md](CAST.md) 了解绑定要求、插件入口和三角色回归测试。兼容骨架以外的 GLB 先做动作分析，避免承诺自动改绑。
 
 ## 读懂素材

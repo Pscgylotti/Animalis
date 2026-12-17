@@ -1,6 +1,8 @@
 """Encode from a project using Blender's FFmpeg, in a temporary in-memory scene."""
 import bpy,sys,argparse
 from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+import blender_compat as compat
 p=argparse.ArgumentParser()
 p.add_argument('dest',type=Path)
 p.add_argument('--percent',type=int,choices=[25,50,75,100],default=100)
@@ -17,12 +19,12 @@ if out.suffix.lower()!='.mp4':raise ValueError('Expected .mp4 output')
 out.parent.mkdir(parents=True,exist_ok=True)
 s.render.resolution_percentage=a.percent
 s.render.filepath=str(out)
-s.render.image_settings.file_format='FFMPEG'
+compat.set_video_output(s)
 s.render.ffmpeg.format='MPEG4'
 s.render.ffmpeg.codec='H264'
 s.render.ffmpeg.constant_rate_factor='HIGH'
 s.render.ffmpeg.ffmpeg_preset='GOOD'
-if s.sequence_editor and any(strip.type=='SOUND' for strip in s.sequence_editor.strips):
+if s.sequence_editor and any(strip.type=='SOUND' for strip in compat.sequence_strips(s.sequence_editor)):
     s.render.ffmpeg.audio_codec='AAC'
     s.render.ffmpeg.audio_bitrate=192
 else:

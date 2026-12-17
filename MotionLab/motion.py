@@ -16,12 +16,16 @@ def output(value):
 def blender():
     options=[os.getenv('BLENDER'),shutil.which('blender')]
     if sys.platform=='win32':
+        for base in (Path(r'C:\ProgramPlatform\Designers'),Path(r'C:\Program Files\Blender Foundation')):
+            if base.is_dir():
+                for candidate in sorted(base.glob('Blender */blender.exe'),reverse=True):
+                    options.append(str(candidate))
         options+=[r'C:\ProgramPlatform\Designers\Blender 4.4\blender.exe',
                   r'C:\Program Files\Blender Foundation\Blender 4.4\blender.exe']
     if sys.platform=='darwin':options.append('/Applications/Blender.app/Contents/MacOS/Blender')
     for x in options:
         if x and Path(x).is_file():return str(x)
-    raise FileNotFoundError('Set BLENDER to the full Blender executable path (tested on 4.4.3).')
+    raise FileNotFoundError('Set BLENDER to the full Blender executable path (tested on 4.4.3 and 5.2 LTS).')
 
 def run_blender(script,params,scene=None,quiet=False):
     args=[blender(),'-b','--factory-startup','--disable-autoexec']
@@ -202,6 +206,27 @@ def verify(a):
     elif ext=='.blend':run_blender('check_blend.py',[a.report,'--every',a.every],a.file)
     else:raise ValueError('Expected .blend or .glb')
 
+def check_review(a):
+    if a.every<1:raise ValueError('Use a positive sample stride')
+    if not 1<=a.percent<=100:raise ValueError('Use --percent 1..100 for findingFrames')
+    if a.file is not None:
+        if a.file.suffix.lower()!='.blend':raise ValueError('Expected a .blend scene for live camera & findingFrames review')
+        params=[a.report,'--every',a.every,'--percent',a.percent,'--max-frames',a.max_frames]
+        if a.out:params+=['--out',a.out]
+        if a.no_frames:params.append('--no-frames')
+        if a.strict:params.append('--strict')
+        run_blender('check_review.py',params,a.file)
+        return
+    import review_core
+    result=review_core.analyze_report(a.report,every=a.every)
+    out_dir=(a.out or a.report).resolve()
+    out_dir.mkdir(parents=True,exist_ok=True)
+    dest=out_dir/'check-review.json'
+    dest.write_text(json.dumps(result,ensure_ascii=False,indent=2,allow_nan=False),encoding='utf8')
+    output(result)
+    if a.strict and not result['ok']:
+        raise ValueError(f"check-review failed with {result['counts']['error']} error(s)")
+
 def viewer(a):
     import viewer as player
     output(player.make(a.file,a.output,a.report,a.frame))
@@ -300,6 +325,15 @@ def parser():
     a.add_argument('file',type=Path)
     a.add_argument('--report',type=Path,default=REPORT)
     a.add_argument('--every',type=int,default=1)
+    a=cmd('check-review',check_review,'Run automated motion/staging diagnostics, attach inspector telemetry, and optionally save one plain findingFrame per finding time.')
+    a.add_argument('file',type=Path,nargs='?',help='Optional .blend scene for live camera framing checks and findingFrames PNG export.')
+    a.add_argument('--report',type=Path,default=REPORT)
+    a.add_argument('--out',type=Path,help='Directory for check-review.json and finding_frames/ (defaults to --report).')
+    a.add_argument('--every',type=int,default=1)
+    a.add_argument('--percent',type=int,default=50)
+    a.add_argument('--max-frames',type=int,default=12)
+    a.add_argument('--no-frames',action='store_true',help='Skip rendering findingFrames PNGs even when a .blend scene is provided.')
+    a.add_argument('--strict',action='store_true',help='Exit non-zero if any error-severity finding is detected.')
     a=cmd('review',lambda x:make_review(x.report,x.output,x.movie,x.embed,actor=x.actor),'Create a local interactive study.')
     a.add_argument('output',type=Path);a.add_argument('--movie',default='WAVEFILE.mp4')
     a.add_argument('--embed',action='store_true',help='Embed --movie MP4 in the page instead of using an HTML-relative URL')
@@ -316,11 +350,14 @@ def parser():
     a.add_argument('--range',type=int,nargs=2)
     return p
 
-if __name__=='__main__':
+def main(argv=None):
     if hasattr(sys.stdout,'reconfigure'):sys.stdout.reconfigure(encoding='utf8')
-    a=parser().parse_args()
+    a=parser().parse_args(argv)
     try:a.run(a)
     except (ValueError,KeyError,OSError,subprocess.CalledProcessError) as e:
         print(json.dumps({'error':str(e)},ensure_ascii=False),file=sys.stderr)
         sys.exit(1)
+
+if __name__=='__main__':
+    main()
 

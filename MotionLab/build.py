@@ -6,7 +6,7 @@ import numpy as np
 from mathutils import Quaternion as Q,Vector as V
 from vmd import Clip, sample_grid, mirror_actor
 from solver import Rig, Pose, camera_pose, SCALE, X,Z
-import art,stage,bake,titles,cast_config,characters,studio_set
+import art,stage,bake,titles,cast_config,characters,studio_set,blender_compat as compat
 
 def audio_envelope(path):
     """Optional FFmpeg; no need to install packages in Blender."""
@@ -61,9 +61,10 @@ def recipe(file,args):
 def add_audio(scene,wav,f0,n):
     if not wav or f0>n:return False
     seq=scene.sequence_editor_create()
-    sound=seq.strips.new_sound('Song · '+wav.stem,str(wav),1,int(f0))
+    strips=compat.sequence_strips(seq)
+    sound=strips.new_sound('Song · '+wav.stem,str(wav),1,int(f0))
     if sound.frame_final_end<1:
-        seq.strips.remove(sound);return False
+        strips.remove(sound);return False
     sound.frame_final_start=max(sound.frame_final_start,1)
     sound.frame_final_end=min(sound.frame_final_end,n+1)
     sound.sound.pack()
@@ -106,7 +107,7 @@ def camera(scene,col,c,rig,frames,poses,opening,study):
 def scene_setup(cfg,opt):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     scene=bpy.context.scene; scene.name='WAVE | Stage'
-    scene.render.engine='BLENDER_EEVEE_NEXT'
+    scene.render.engine=compat.eevee_engine(scene)
     scene.render.image_settings.file_format='PNG'
     scene.render.image_settings.color_mode='RGB'
     scene.render.image_settings.compression=15

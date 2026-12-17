@@ -1,0 +1,21 @@
+{
+  "source": "Pscgylotti/Animalis",
+  "skills": {
+    "animalis": {
+      "path": "skills/animalis/SKILL.md",
+      "core": true
+    },
+    "animalis-cli": {
+      "path": "skills/animalis-cli/SKILL.md",
+      "core": true
+    },
+    "animalis-cast": {
+      "path": "skills/animalis-cast/SKILL.md",
+      "core": true
+    },
+    "animalis-check-review": {
+      "path": "skills/animalis-check-review/SKILL.md",
+      "core": true
+    }
+  }
+}
